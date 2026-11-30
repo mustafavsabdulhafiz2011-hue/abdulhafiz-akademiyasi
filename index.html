@@ -35,7 +35,7 @@
     }
 
     /* LOGO */
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; user-select: none; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; user-select: none; min-width: 0; }
     .brand-icon {
       width: 42px; height: 42px; border-radius: 11px;
       background: linear-gradient(135deg, #10b981, #059669);
@@ -43,7 +43,7 @@
       box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
       flex-shrink: 0;
     }
-    .brand-text { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .brand-text { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-text span { color: var(--emerald); }
 
     /* BUTTONS */
@@ -51,6 +51,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
       cursor: pointer; transition: all 0.25s ease; border: 1px solid transparent;
+      min-height: 42px; touch-action: manipulation;
     }
     .btn-primary {
       background: linear-gradient(135deg, #10b981, #059669);
@@ -62,12 +63,12 @@
     .btn-ghost:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.08); }
     .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
     .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
-    .btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 9px; }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 9px; min-height: 36px; }
 
     /* LANDING PAGE */
     .landing-nav {
       max-width: 1260px; margin: 0 auto; padding: 24px 28px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .hero {
       max-width: 1260px; margin: 0 auto; padding: 40px 28px 80px;
@@ -79,7 +80,7 @@
       font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
       color: var(--emerald-light); text-transform: uppercase; margin-bottom: 18px;
     }
-    .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 800; line-height: 1.12; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 800; line-height: 1.12; margin-bottom: 20px; }
     .hero p { color: var(--text-muted); font-size: 1.08rem; line-height: 1.65; max-width: 540px; margin-bottom: 34px; }
     .hero-cta { padding: 16px 34px; font-size: 1.08rem; border-radius: 14px; }
 
@@ -96,7 +97,7 @@
     .preview-card:hover { transform: rotateY(0deg) rotateX(0deg); }
     .preview-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
     .prog-row { margin-bottom: 14px; }
-    .prog-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; color: #cbd5e1; }
+    .prog-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; color: #cbd5e1; gap: 8px; }
     .prog-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
     .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981, #34d399); }
     .circle-stat {
@@ -111,30 +112,30 @@
       border-radius: 12px; padding: 12px; text-align: center; font-size: 0.85rem; font-weight: 600;
     }
 
-    /* MODALS (AUTH & TEACHER REQUEST) */
+    /* MODALS (AUTH & TEACHER REQUEST & EDIT PROBLEM & EDIT BUILTIN) */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(3, 6, 12, 0.82);
       backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center;
-      z-index: 1000; padding: 20px; opacity: 0; transition: opacity 0.3s ease;
+      z-index: 1000; padding: 16px; opacity: 0; transition: opacity 0.3s ease; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; opacity: 1; }
     .auth-modal {
-      width: 100%; max-width: 460px;
+      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
       background: rgba(15, 23, 38, 0.96);
       border: 1px solid var(--border-emerald);
       border-radius: 24px; padding: 32px;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(16, 185, 129, 0.18);
       transform: translateY(20px) scale(0.96);
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative; overflow: hidden;
+      position: relative;
     }
     .modal-backdrop.open .auth-modal { transform: translateY(0) scale(1); }
     .modal-close {
       position: absolute; top: 18px; right: 18px; background: rgba(255,255,255,0.06);
-      border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px;
+      border: none; color: var(--text-muted); width: 34px; height: 34px; border-radius: 8px;
       cursor: pointer; font-size: 1.1rem;
     }
-    .step-indicator { display: flex; justify-content: space-between; font-size: 0.8rem; margin: 16px 0 8px; color: var(--text-muted); }
+    .step-indicator { display: flex; justify-content: space-between; font-size: 0.8rem; margin: 16px 0 8px; color: var(--text-muted); gap: 8px; }
     .step-indicator span.active { color: var(--emerald-light); font-weight: 700; }
     .step-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; margin-bottom: 24px; overflow: hidden; }
     .step-progress { height: 100%; width: 50%; background: var(--emerald); transition: width 0.4s ease; }
@@ -151,14 +152,14 @@
     .form-input, textarea.form-input, select.form-input {
       width: 100%; padding: 13px 16px; border-radius: 12px;
       background: rgba(7, 11, 18, 0.85); border: 1px solid var(--border);
-      color: #fff; font-size: 0.98rem; outline: none; transition: border-color 0.2s;
+      color: #fff; font-size: 16px; outline: none; transition: border-color 0.2s;
     }
     .form-input:focus, textarea.form-input:focus, select.form-input:focus {
       border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
     }
     .eye-btn {
       position: absolute; right: 12px; top: 36px; background: none; border: none;
-      color: var(--text-muted); cursor: pointer; font-size: 1rem;
+      color: var(--text-muted); cursor: pointer; font-size: 1rem; padding: 4px;
     }
     .error-msg {
       background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
@@ -170,15 +171,16 @@
     #app-view { display: none; min-height: 100vh; }
     .app-header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 11, 18, 0.85); backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.88); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .nav-tab {
       padding: 9px 16px; border-radius: 10px; background: transparent;
       border: 1px solid transparent; color: var(--text-muted); font-weight: 600; font-size: 0.9rem;
       cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap;
     }
     .nav-tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
     .nav-tab.active {
@@ -188,7 +190,7 @@
       background: var(--danger); color: #fff; font-size: 0.72rem; padding: 2px 7px; border-radius: 99px;
     }
     .user-pill {
-      display: flex; align-items: center; gap: 10px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
       background: rgba(255,255,255,0.04); border: 1px solid var(--border);
       padding: 6px 12px; border-radius: 12px; font-size: 0.88rem;
     }
@@ -216,7 +218,7 @@
     }
 
     /* SUBJECT CARDS */
-    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-bottom: 30px; }
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; margin-bottom: 30px; }
     .subject-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
       transition: all 0.25s ease; cursor: pointer; position: relative; overflow: hidden;
@@ -235,7 +237,7 @@
     }
 
     /* LESSON LIST & WORKSPACE */
-    .topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+    .topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
     .topic-item {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
       cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
@@ -247,13 +249,14 @@
     .workspace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
     .glass-box {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      min-width: 0;
     }
-    .theory-text { color: #cbd5e1; line-height: 1.75; font-size: 0.96rem; margin-top: 14px; }
+    .theory-text { color: #cbd5e1; line-height: 1.75; font-size: 0.96rem; margin-top: 14px; overflow-wrap: anywhere; }
     .theory-text p { margin-bottom: 12px; }
     .formula-box {
       background: rgba(16, 185, 129, 0.08); border: 1px solid var(--border-emerald);
-      padding: 14px 18px; border-radius: 12px; font-family: monospace; font-size: 1rem;
-      color: var(--emerald-light); margin: 14px 0;
+      padding: 14px 18px; border-radius: 12px; font-family: monospace; font-size: 0.95rem;
+      color: var(--emerald-light); margin: 14px 0; overflow-x: auto;
     }
 
     /* ENGLISH LEVEL TABS & VOCAB */
@@ -276,13 +279,16 @@
     /* TASKS & QUIZ */
     .task-card {
       background: rgba(7, 11, 18, 0.65); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 14px;
+      padding: 16px; margin-bottom: 14px; overflow-wrap: anywhere;
     }
-    .task-card h4 { font-size: 0.95rem; margin-bottom: 8px; color: #f1f5f9; }
+    .task-card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .task-card h4 { font-size: 0.95rem; margin-bottom: 0; color: #f1f5f9; }
     .quiz-option {
       display: block; width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px;
       border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      color: #e2e8f0; cursor: pointer; transition: all 0.2s;
+      color: #e2e8f0; cursor: pointer; transition: all 0.2s; font-size: 0.92rem;
     }
     .quiz-option:hover { border-color: var(--emerald); }
     .quiz-option.selected { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #fff; }
@@ -290,7 +296,7 @@
     .quiz-option.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
 
     /* TABLE (ADMIN & MISTAKES) */
-    .data-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 16px; min-width: 600px; }
     .data-table th, .data-table td {
       padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem;
     }
@@ -300,14 +306,34 @@
       color: var(--emerald-light); padding: 4px 10px; border-radius: 7px; font-weight: 700;
     }
 
+    /* TABLET & MOBILE RESPONSIVE */
     @media (max-width: 900px) {
-      .hero, .workspace-grid { grid-template-columns: 1fr; }
-      .preview-card { transform: none; }
+      .hero, .workspace-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero { min-height: auto; padding: 24px 18px 56px; }
+      .preview-card { transform: none; padding: 20px; }
+      .container { padding: 18px 14px; }
+      .glass-box, .subject-card { padding: 18px; border-radius: 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .landing-nav { padding: 16px 14px; }
+      .brand-text { font-size: 1.08rem; }
+      .app-header { padding: 12px 14px; gap: 10px; }
+      .nav-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .nav-tab { padding: 8px 12px; font-size: 0.84rem; flex-shrink: 0; }
+      .user-pill { width: 100%; justify-content: space-between; padding: 8px 12px; }
+      .hero-cta { width: 100%; padding: 14px 20px; font-size: 1rem; }
+      .preview-top { flex-direction: column; align-items: stretch; }
+      .circle-stat { align-self: center; width: 84px; height: 84px; }
+      .preview-chips { grid-template-columns: 1fr; }
+      .auth-modal { padding: 22px 18px; border-radius: 18px; }
+      .subjects-grid, .topics-grid { grid-template-columns: 1fr; }
+      .vocab-card { flex-direction: column; align-items: flex-start; }
+      .vocab-card .btn-sm { width: 100%; }
     }
   </style>
 </head>
 <body>
-
   <!-- ==================== LANDING VIEW ==================== -->
   <div id="landing-view">
     <header class="landing-nav">
@@ -320,9 +346,9 @@
         </div>
         <div class="brand-text">Abdulhafiz<span>Akademiyasi</span></div>
       </div>
-      <div style="display:flex; gap:10px;">
-        <button class="btn btn-ghost" onclick="openAuthModal('login')">Kirish</button>
-        <button class="btn btn-ghost" onclick="openAuthModal('register')">Ro'yxatdan o'tish</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="openAuthModal('login')">Kirish</button>
+        <button class="btn btn-ghost btn-sm" onclick="openAuthModal('register')">Ro'yxatdan o'tish</button>
       </div>
     </header>
 
@@ -403,7 +429,7 @@
           <label for="auth-last-name">Familiyangiz</label>
           <input type="text" id="auth-last-name" class="form-input" placeholder="Masalan: Karimov" onkeydown="if(event.key==='Enter') completeRegistration()" />
         </div>
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost" onclick="backToStep1()">← Orqaga</button>
           <button type="button" class="btn btn-primary" style="flex:1;" onclick="completeRegistration()">Akademiyaga kirish →</button>
         </div>
@@ -434,9 +460,77 @@
         <textarea id="req-message" rows="4" class="form-input" placeholder="Qaysi joyi tushunarsiz bo‘ldi yoki ustozga qanday so‘rov yubormoqchisiz?"></textarea>
       </div>
 
-      <div style="display:flex; gap:10px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" class="btn btn-ghost" onclick="closeTeacherRequestModal()">← Orqaga</button>
         <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitTeacherRequest()">So‘rovni yuborish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QO'SHIMCHA MISOLLARNI TAHRIRLASH MODALI (FAQAT USTOZ / ADMIN) ==================== -->
+  <div id="edit-problem-modal-backdrop" class="modal-backdrop">
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeEditProblemModal()">✕</button>
+      <h2 style="font-size:1.4rem; font-weight:800;">✏️ Qo‘shimcha misol / masalani to‘g‘irlash</h2>
+      <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px; margin-bottom:16px;">Faqat Ustoz va Admin o‘zgartirish kirita oladi.</p>
+
+      <input type="hidden" id="edit-prob-id" />
+
+      <div class="form-group">
+        <label for="edit-prob-subject">Fan</label>
+        <select id="edit-prob-subject" class="form-input" onchange="updateEditProblemTopicSelect()">
+          <option value="math">Matematika</option>
+          <option value="onatili">Ona tili</option>
+          <option value="english">Ingliz tili</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-prob-topic">Mavzu (ixtiyoriy)</label>
+        <select id="edit-prob-topic" class="form-input"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-prob-text">Misol yoki masala sharti</label>
+        <textarea id="edit-prob-text" rows="3" class="form-input"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="edit-prob-solution">Yechim / Javob / Izoh (ixtiyoriy)</label>
+        <input type="text" id="edit-prob-solution" class="form-input" />
+      </div>
+
+      <div id="edit-prob-error" class="error-msg"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost" onclick="closeEditProblemModal()">Bekor qilish</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveEditedProblem()">✓ O‘zgarishlarni saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DARS MISOLLARI / TOPSHIRIQLARINI TO'G'IRLASH MODALI (FAQAT USTOZ / ADMIN) ==================== -->
+  <div id="edit-builtin-modal-backdrop" class="modal-backdrop">
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeEditBuiltinModal()">✕</button>
+      <h2 id="builtin-modal-title" style="font-size:1.35rem; font-weight:800;">✏️ Misol / Topshiriqni to‘g‘irlash</h2>
+      <p id="builtin-modal-sub" style="color:var(--text-muted); font-size:0.86rem; margin-top:4px; margin-bottom:16px;">Faqat Ustoz va Admin to‘g‘rilay oladi.</p>
+
+      <input type="hidden" id="builtin-edit-kind" />
+      <input type="hidden" id="builtin-edit-key" />
+      <input type="hidden" id="builtin-edit-index" />
+
+      <div class="form-group">
+        <label id="builtin-edit-label" for="builtin-edit-text">Matn</label>
+        <textarea id="builtin-edit-text" rows="4" class="form-input"></textarea>
+      </div>
+
+      <div id="builtin-edit-error" class="error-msg"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-danger btn-sm" id="builtin-reset-btn" onclick="resetBuiltinContent()">Asliga qaytarish</button>
+        <button type="button" class="btn btn-ghost" onclick="closeEditBuiltinModal()">Bekor qilish</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveBuiltinContent()">✓ Saqlash</button>
       </div>
     </div>
   </div>
@@ -550,7 +644,7 @@
                 <p style="color:var(--text-muted); font-size:0.92rem; margin-top:4px;">Test yoki topshiriqlarda xato javob berilgan savollar shu yerga yig‘iladi.</p>
               </div>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('Xatolar ustida ishlash')">📩 Ustozga so‘rov yuborish</button>
               <button class="btn btn-danger btn-sm" onclick="clearMistakes()">Barchasini tozalash</button>
             </div>
@@ -601,84 +695,559 @@
 
   <script>
     /* =====================================================================
-       1. MA'LUMOTLAR BAZASI VA ADMIN SOZLAMALARI
+       1. MA'LUMOTLAR BAZASI, FIREBASE SINXRONLASH VA ADMIN SOZLAMALARI
        ===================================================================== */
     const STORAGE_USERS_KEY = 'abdulhafiz_academy_users_v1';
     const STORAGE_CURRENT_KEY = 'abdulhafiz_academy_current_v1';
     const STORAGE_REQUESTS_KEY = 'abdulhafiz_academy_requests_v1';
+    const STORAGE_CUSTOM_PROBLEMS_KEY = 'abdulhafiz_academy_custom_problems_v1';
+    const STORAGE_CONTENT_OVERRIDES_KEY = 'abdulhafiz_academy_content_overrides_v1';
+
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyAR1KYdB-CGULi8I9ziGeQtmZMYyuXeIQM',
+      authDomain: 'abdulhafiz-akademiya.firebaseapp.com',
+      databaseURL: 'https://abdulhafiz-akademiya-default-rtdb.europe-west1.firebasedatabase.app',
+      projectId: 'abdulhafiz-akademiya',
+      storageBucket: 'abdulhafiz-akademiya.firebasestorage.app',
+      messagingSenderId: '777842001559',
+      appId: '1:777842001559:web:7417bc898dcd69bf998bd2',
+      measurementId: 'G-FS0JR65S02'
+    };
+
+    let fbDb = null;
+    let fbConnected = false;
+
+    let cachedUsers = null;
+    let cachedRequests = null;
+    let cachedProblems = null;
+    let cachedOverrides = null;
+
+    function isFirebaseConfigured() {
+      return Boolean(
+        FIREBASE_CONFIG.databaseURL &&
+        !FIREBASE_CONFIG.databaseURL.includes('YOUR_PROJECT') &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.includes('YOUR_API_KEY')
+      );
+    }
+
+    function getDefaultAdminUser() {
+      return {
+        id: 'admin_1',
+        firstName: 'Abdulhafiz',
+        lastName: 'Admin',
+        password: 'admin2026',
+        role: 'admin',
+        completed: [],
+        mistakes: []
+      };
+    }
+
+    function normalizeUsersList(list) {
+      const arr = Array.isArray(list) ? list : Object.values(list || {});
+      const clean = arr.filter(u => u && typeof u === 'object' && u.id);
+      if (clean.length === 0) return [getDefaultAdminUser()];
+      const hasAdmin = clean.some(u => u.role === 'admin');
+      return hasAdmin ? clean : [getDefaultAdminUser(), ...clean];
+    }
+
+    function normalizeOverrides(raw) {
+      const obj = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+      return {
+        englishTasks: obj.englishTasks && typeof obj.englishTasks === 'object' ? obj.englishTasks : {},
+        onatiliTasks: Array.isArray(obj.onatiliTasks) ? obj.onatiliTasks : [],
+        mathTasks: Array.isArray(obj.mathTasks) ? obj.mathTasks : [],
+        onatiliDetails: obj.onatiliDetails && typeof obj.onatiliDetails === 'object' ? obj.onatiliDetails : {},
+        mathDetails: obj.mathDetails && typeof obj.mathDetails === 'object' ? obj.mathDetails : {}
+      };
+    }
 
     function initStorage() {
-      let users = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || 'null');
-      if (!users || !Array.isArray(users) || users.length === 0) {
-        users = [
-          {
-            id: 'admin_1',
-            firstName: 'Abdulhafiz',
-            lastName: 'Admin',
-            password: 'admin2026',
-            role: 'admin',
-            completed: [],
-            mistakes: []
-          }
-        ];
-        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      if (!localStorage.getItem(STORAGE_USERS_KEY)) {
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify([getDefaultAdminUser()]));
       }
       if (!localStorage.getItem(STORAGE_REQUESTS_KEY)) {
         localStorage.setItem(STORAGE_REQUESTS_KEY, JSON.stringify([]));
       }
-      return users;
+      if (!localStorage.getItem(STORAGE_CUSTOM_PROBLEMS_KEY)) {
+        localStorage.setItem(STORAGE_CUSTOM_PROBLEMS_KEY, JSON.stringify([]));
+      }
+      if (!localStorage.getItem(STORAGE_CONTENT_OVERRIDES_KEY)) {
+        localStorage.setItem(STORAGE_CONTENT_OVERRIDES_KEY, JSON.stringify(normalizeOverrides({})));
+      }
+      return getUsers();
     }
 
-    function getUsers() { return initStorage(); }
-    function saveUsers(users) { localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users)); }
+    function getUsers() {
+      if (Array.isArray(cachedUsers) && cachedUsers.length > 0) return cachedUsers;
+      const raw = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || 'null');
+      const normalized = normalizeUsersList(raw);
+      cachedUsers = normalized;
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(normalized));
+      return cachedUsers;
+    }
+
+    function saveUsers(users) {
+      const normalized = normalizeUsersList(users);
+      cachedUsers = normalized;
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(normalized));
+      if (fbConnected && fbDb) {
+        fbDb.ref('academy/users').set(normalized).catch(err => console.error('Firebase users save error:', err));
+      }
+    }
+
+    function getRequests() {
+      if (Array.isArray(cachedRequests)) return cachedRequests;
+      const raw = JSON.parse(localStorage.getItem(STORAGE_REQUESTS_KEY) || '[]');
+      const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
+      cachedRequests = arr.filter(r => r && typeof r === 'object');
+      return cachedRequests;
+    }
+
+    function saveRequests(reqs) {
+      const arr = (Array.isArray(reqs) ? reqs : []).filter(r => r && typeof r === 'object');
+      cachedRequests = arr;
+      localStorage.setItem(STORAGE_REQUESTS_KEY, JSON.stringify(arr));
+      if (fbConnected && fbDb) {
+        fbDb.ref('academy/requests').set(arr).catch(err => console.error('Firebase requests save error:', err));
+      }
+    }
+
+    function getCustomProblems() {
+      if (Array.isArray(cachedProblems)) return cachedProblems;
+      const raw = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_PROBLEMS_KEY) || '[]');
+      const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
+      cachedProblems = arr.filter(p => p && typeof p === 'object');
+      return cachedProblems;
+    }
+
+    function saveCustomProblems(list) {
+      const arr = (Array.isArray(list) ? list : []).filter(p => p && typeof p === 'object');
+      cachedProblems = arr;
+      localStorage.setItem(STORAGE_CUSTOM_PROBLEMS_KEY, JSON.stringify(arr));
+      if (fbConnected && fbDb) {
+        fbDb.ref('academy/customProblems').set(arr).catch(err => console.error('Firebase problems save error:', err));
+      }
+    }
+
+    function getContentOverrides() {
+      if (cachedOverrides && typeof cachedOverrides === 'object') return cachedOverrides;
+      const raw = JSON.parse(localStorage.getItem(STORAGE_CONTENT_OVERRIDES_KEY) || 'null');
+      const norm = normalizeOverrides(raw);
+      cachedOverrides = norm;
+      localStorage.setItem(STORAGE_CONTENT_OVERRIDES_KEY, JSON.stringify(norm));
+      return cachedOverrides;
+    }
+
+    function saveContentOverrides(ov) {
+      const norm = normalizeOverrides(ov);
+      cachedOverrides = norm;
+      localStorage.setItem(STORAGE_CONTENT_OVERRIDES_KEY, JSON.stringify(norm));
+      if (fbConnected && fbDb) {
+        fbDb.ref('academy/contentOverrides').set(norm).catch(err => console.error('Firebase contentOverrides save error:', err));
+      }
+    }
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) {
+          resolve();
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function initFirebaseSync() {
+      if (!isFirebaseConfigured()) {
+        console.info('Firebase sozlanmagan — mahalliy xotira (localStorage) ishlamoqda.');
+        return;
+      }
+
+      try {
+        await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+        await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        fbDb = firebase.database();
+        fbConnected = true;
+
+        const usersRef = fbDb.ref('academy/users');
+        const reqsRef = fbDb.ref('academy/requests');
+        const probsRef = fbDb.ref('academy/customProblems');
+        const ovRef = fbDb.ref('academy/contentOverrides');
+
+        const snapUsers = await usersRef.once('value');
+        if (!snapUsers.exists()) {
+          await usersRef.set(getUsers());
+        }
+
+        usersRef.on('value', (snap) => {
+          const val = snap.val();
+          cachedUsers = normalizeUsersList(val);
+          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cachedUsers));
+
+          const current = getCurrentUser();
+          if (current) {
+            const nameEl = document.getElementById('header-user-name');
+            if (nameEl) nameEl.textContent = `${current.firstName} ${current.lastName}`;
+            const roleTag = document.getElementById('header-role-tag');
+            if (roleTag) roleTag.textContent = getRoleLabel(current.role);
+            ensureNavTabsForRole(current);
+            const adminBtn = document.getElementById('admin-nav-btn');
+            if (adminBtn) adminBtn.style.display = current.role === 'admin' ? 'inline-flex' : 'none';
+            refreshStatsAndBadges();
+            if (document.getElementById('view-admin')?.classList.contains('active')) renderAdminView();
+            if (document.getElementById('view-mistakes')?.classList.contains('active')) renderMistakesView();
+          }
+        });
+
+        reqsRef.on('value', (snap) => {
+          const val = snap.val();
+          const arr = Array.isArray(val) ? val : Object.values(val || {});
+          cachedRequests = arr.filter(r => r && typeof r === 'object');
+          localStorage.setItem(STORAGE_REQUESTS_KEY, JSON.stringify(cachedRequests));
+
+          if (getCurrentUser()) {
+            renderStudentRequests();
+            refreshStatsAndBadges();
+            if (document.getElementById('view-teacher')?.classList.contains('active')) renderTeacherView();
+            if (document.getElementById('view-admin')?.classList.contains('active')) renderAdminView();
+          }
+        });
+
+        probsRef.on('value', (snap) => {
+          const val = snap.val();
+          const arr = Array.isArray(val) ? val : Object.values(val || {});
+          cachedProblems = arr.filter(p => p && typeof p === 'object');
+          localStorage.setItem(STORAGE_CUSTOM_PROBLEMS_KEY, JSON.stringify(cachedProblems));
+
+          if (getCurrentUser() && document.getElementById('subject-workspace')?.style.display === 'block') {
+            if (activeSubject === 'english') renderEnglishWorkspace();
+            else if (activeSubject === 'onatili' || activeSubject === 'math') selectTopic(activeSubject, activeTopicIndex);
+          }
+          if (document.getElementById('view-teacher')?.classList.contains('active')) renderTeacherView();
+          if (document.getElementById('view-admin')?.classList.contains('active')) renderAdminView();
+        });
+
+        ovRef.on('value', (snap) => {
+          const val = snap.val();
+          cachedOverrides = normalizeOverrides(val);
+          localStorage.setItem(STORAGE_CONTENT_OVERRIDES_KEY, JSON.stringify(cachedOverrides));
+
+          if (getCurrentUser() && document.getElementById('subject-workspace')?.style.display === 'block') {
+            if (activeSubject === 'english') renderEnglishWorkspace();
+            else if (activeSubject === 'onatili' || activeSubject === 'math') selectTopic(activeSubject, activeTopicIndex);
+          }
+        });
+      } catch (e) {
+        fbConnected = false;
+        console.error('Firebase ulanish xatosi:', e);
+      }
+    }
+
     function getCurrentUser() {
       const id = localStorage.getItem(STORAGE_CURRENT_KEY);
       if (!id) return null;
       return getUsers().find(u => u.id === id) || null;
     }
-    function updateCurrentUser(updated) {
-      const users = getUsers().map(u => u.id === updated.id ? updated : u);
+
+    function setCurrentUser(userId) {
+      if (userId) localStorage.setItem(STORAGE_CURRENT_KEY, userId);
+      else localStorage.removeItem(STORAGE_CURRENT_KEY);
+    }
+
+    function updateCurrentUserData(mutatorFn) {
+      const users = getUsers();
+      const current = getCurrentUser();
+      if (!current) return null;
+      const idx = users.findIndex(u => u.id === current.id);
+      if (idx === -1) return null;
+      mutatorFn(users[idx]);
       saveUsers(users);
+      return users[idx];
     }
-    function getRequests() {
-      initStorage();
-      return JSON.parse(localStorage.getItem(STORAGE_REQUESTS_KEY) || '[]');
-    }
-    function saveRequests(reqs) {
-      localStorage.setItem(STORAGE_REQUESTS_KEY, JSON.stringify(reqs));
+
+    function isStaffUser(user) {
+      return Boolean(user && (user.role === 'admin' || user.role === 'teacher'));
     }
 
     /* =====================================================================
-       2. AUTH (BOSHLASH -> PAROL TEKSHIRUV -> ISM FAMILIYA ANIMATSIYA)
+       2. O'QUV MATERIALLARI BAZASI VA TO'G'RILASH (OVERRIDE) YORDAMCHILARI
+       ===================================================================== */
+    const ENGLISH_LEVELS = {
+      beginner: {
+        label: 'Beginner (A1)',
+        vocab: [
+          { word: 'apple', pos: 'noun', phon: '/ˈæp.əl/', uz: 'olma' },
+          { word: 'book', pos: 'noun', phon: '/bʊk/', uz: 'kitob' },
+          { word: 'learn', pos: 'verb', phon: '/lɜːrn/', uz: 'o‘rganmoq' },
+          { word: 'student', pos: 'noun', phon: '/ˈstjuː.dənt/', uz: 'o‘quvchi / talaba' },
+          { word: 'write', pos: 'verb', phon: '/raɪt/', uz: 'yozmoq' },
+          { word: 'water', pos: 'noun', phon: '/ˈwɔː.tər/', uz: 'suv' },
+          { word: 'family', pos: 'noun', phon: '/ˈfæm.əl.i/', uz: 'oila' },
+          { word: 'speak', pos: 'verb', phon: '/spiːk/', uz: 'gapirmoq' }
+        ],
+        tasks: [
+          '3 ta yangi so‘z bilan oddiy gap tuzing (masalan: "I read a book every day.").',
+          'O‘zingiz va oilangiz haqida 3 ta inglizcha gap yozing.',
+          'Kunlik ishlatadigan 5 ta narsaning inglizcha nomini va talaffuzini mashq qiling.'
+        ],
+        quiz: [
+          { q: '"Book" so‘zining o‘zbekcha tarjimasi nima?', options: ['Daftar', 'Kitob', 'Qalam', 'Maktab'], answer: 1 },
+          { q: '"O‘rganmoq" fe’li ingliz tilida qanday aytiladi?', options: ['Write', 'Read', 'Learn', 'Go'], answer: 2 },
+          { q: '"I ___ a student." gapini to‘ldiring:', options: ['am', 'is', 'are', 'be'], answer: 0 },
+          { q: '"Water" qanday ma’noni bildiradi?', options: ['Havo', 'Non', 'Suv', 'Choy'], answer: 2 },
+          { q: '"Speak" so‘zining ma’nosi qaysi?', options: ['Gapirmoq', 'Yugurmoq', 'Uxlamoq', 'Chizmoq'], answer: 0 }
+        ]
+      },
+      elementary: {
+        label: 'Elementary (A2)',
+        vocab: [
+          { word: 'improve', pos: 'verb', phon: '/ɪmˈpruːv/', uz: 'yaxshilamoq' },
+          { word: 'schedule', pos: 'noun', phon: '/ˈʃed.juːl/', uz: 'jadval' },
+          { word: 'decision', pos: 'noun', phon: '/dɪˈsɪʒ.ən/', uz: 'qaror' },
+          { word: 'helpful', pos: 'adj', phon: '/ˈhelp.fəl/', uz: 'foydali / yordam beruvchi' },
+          { word: 'arrive', pos: 'verb', phon: '/əˈraɪv/', uz: 'yetib kelmoq' },
+          { word: 'neighbor', pos: 'noun', phon: '/ˈneɪ.bər/', uz: 'qo‘shni' },
+          { word: 'prepare', pos: 'verb', phon: '/prɪˈpeər/', uz: 'tayyorlanmoq' },
+          { word: 'habit', pos: 'noun', phon: '/ˈhæb.ɪt/', uz: 'odat' }
+        ],
+        tasks: [
+          '"Improve" va "decision" so‘zlari ishtirokida 2 ta gap yozing.',
+          'Haftalik o‘qish jadvalingizni (schedule) inglizchada rejalashtiring.',
+          'Foydali odatlaringiz (good habits) haqida qisqa matn tuzing.'
+        ],
+        quiz: [
+          { q: '"Improve" so‘zining ma’nosi qaysi?', options: ['Yaxshilamoq', 'Yashirmoq', 'Unutmoq', 'Boshlamoq'], answer: 0 },
+          { q: '"Schedule" nima degani?', options: ['Sayohat', 'Jadval', 'Sovg‘a', 'Imtihon'], answer: 1 },
+          { q: 'She ___ to school every morning.', options: ['go', 'going', 'goes', 'gone'], answer: 2 },
+          { q: '"Helpful" so‘zining tarjimasi:', options: ['Qiyin', 'Foydali', 'Xavfli', 'Bo‘sh'], answer: 1 },
+          { q: '"Arrive" fe’li nimani bildiradi?', options: ['Ketmoq', 'Yetib kelmoq', 'Qaytarmoq', 'Tanlamoq'], answer: 1 }
+        ]
+      },
+      preintermediate: {
+        label: 'Pre-Intermediate (A2+/B1)',
+        vocab: [
+          { word: 'achievement', pos: 'noun', phon: '/əˈtʃiːv.mənt/', uz: 'yutuq / muvaffaqiyat' },
+          { word: 'require', pos: 'verb', phon: '/rɪˈkwaɪər/', uz: 'talab qilmoq' },
+          { word: 'environment', pos: 'noun', phon: '/ɪnˈvaɪ.rən.mənt/', uz: 'atrof-muhit' },
+          { word: 'confident', pos: 'adj', phon: '/ˈkɒn.fɪ.dənt/', uz: 'o‘ziga ishongan' },
+          { word: 'challenge', pos: 'noun', phon: '/ˈtʃæl.ɪndʒ/', uz: 'sinov / qiyinchilik' },
+          { word: 'solution', pos: 'noun', phon: '/səˈluː.ʃən/', uz: 'yechim' },
+          { word: 'encourage', pos: 'verb', phon: '/ɪnˈkʌr.ɪdʒ/', uz: 'rag‘batlantirmoq' },
+          { word: 'essential', pos: 'adj', phon: '/ɪˈsen.ʃəl/', uz: 'zarur / muhim' }
+        ],
+        tasks: [
+          'Eng katta yutug‘ingiz (achievement) haqida 3–4 gap yozing.',
+          'Atrof-muhitni (environment) asrash bo‘yicha 2 ta taklif bildiring.',
+          '"Challenge" va "solution" so‘zlari bilan qisqa matn tuzing.'
+        ],
+        quiz: [
+          { q: '"Achievement" so‘zining tarjimasi nima?', options: ['Yutuq', 'Muammo', 'Reja', 'Safar'], answer: 0 },
+          { q: '"Require" fe’li nimani anglatadi?', options: ['Rad etmoq', 'Talab qilmoq', 'Kuzatmoq', 'Tushunmoq'], answer: 1 },
+          { q: 'If you practice regularly, you ___ better results.', options: ['get', 'got', 'getting', 'gotten'], answer: 0 },
+          { q: '"Solution" so‘zining ma’nosi:', options: ['Sabab', 'Yechim', 'Natija', 'Savol'], answer: 1 },
+          { q: '"Encourage" so‘zining o‘zbekcha ma’nosi qaysi?', options: ['Rag‘batlantirmoq', 'To‘xtatmoq', 'Shikoyat qilmoq', 'Bo‘lishmoq'], answer: 0 }
+        ]
+      }
+    };
+
+    const ONA_TILI_TOPICS = [
+      'Til va nutq. Nutq madaniyati', 'Adabiy til va shevalar', 'Tovush va harf. Unli tovushlar',
+      'Undosh tovushlar va ularning tasnifi', 'So‘z urg‘usi va uning vazifasi', 'Bo‘g‘in va bo‘g‘in ko‘chirish qoidalari',
+      'Imlo qoidalari: tutuq belgisi', 'Chiziqcha bilan yoziladigan so‘zlar', 'Qo‘shma va juft so‘zlar imlosi',
+      'Leksikologiya. O‘zbek tili lug‘at boyligi', 'Bir ma’noli va ko‘p ma’noli so‘zlar', 'Ko‘chma ma’no: metafora va metonimiya',
+      'Sinonimlar va sinonimik qatorlar', 'Antonimlar va o‘xshashlik jihatlari', 'Omonimlar va paronimlar farqi',
+      'Frazeologizmlar (iboralar)', 'So‘z tarkibi: o‘zak va qo‘shimchalar', 'So‘z yasovchi qo‘shimchalar',
+      'Shakldosh qo‘shimchalar', 'Morfologiya. Mustaqil so‘z turkumlari', 'Ot so‘z turkumi va uning ma’no guruhlari',
+      'Otlarning son va kelishik kategoriyasi', 'Egalik qo‘shimchalari va ularning qo‘llanishi', 'Sifat so‘z turkumi va darajalari',
+      'Son so‘z turkumi va uning turlari', 'Olmosh so‘z turkumi va turlari', 'Fe’l so‘z turkumi: shaxs-son va zamon',
+      'Fe’l mayllari va nisbatlari', 'Ravish so‘z turkumi va turlari', 'Yordamchi so‘z turkumlari: ko‘makchi',
+      'Bog‘lovchilar va yuklamalar', 'Modal so‘zlar va undovlar', 'Sintaksis. So‘z birikmasi turlari',
+      'Gap bo‘laklari: ega va kesim', 'Ikkinchi darajali bo‘laklar', 'Uyushiq bo‘lakli gaplar',
+      'Ajratilgan bo‘lakli va kirish so‘zli gaplar', 'Qo‘shma gaplar: bog‘langan va ergashgan',
+      'Bog‘lovchisiz qo‘shma gaplar', 'Tinish belgilari va uslubiyat asoslari'
+    ];
+
+    const ONA_TILI_DETAILS = {
+      0: {
+        rule: 'Til — ijtimoiy hodisa va fikr almashish vositasi; nutq esa shu tilning amalda qo‘llanish jarayonidir.',
+        note: 'To‘g‘ri, aniq, mantiqli, boy va ifodali gapirish nutq madaniyatining asosiy belgilaridir.',
+        quiz: [
+          { q: 'Til va nutqning asosiy farqi nimada?', options: ['Til umumiy tizim, nutq esa uning amaliy namoyoni', 'Farqi yo‘q', 'Faqat yozma shaklda farqlanadi'], answer: 0 },
+          { q: 'Nutq madaniyatiga xos asosiy sifat qaysi?', options: ['Aniqlik va to‘g‘rilik', 'Noaniqlik', 'Faqat shevada gapirish'], answer: 0 }
+        ]
+      },
+      6: {
+        rule: 'O‘zbek alifbosida tutuq belgisi (`’`) unlidan keyin kelib uning cho‘ziqroq aytilishini yoki unli bilan undosh o‘rtasidagi ajralishni bildiradi.',
+        note: 'Masalan: ma’no, e’lon, ta’sir, qat’iy, a’lo.',
+        quiz: [
+          { q: 'Tutuq belgisi to‘g‘ri qo‘yilgan so‘zni toping:', options: ['ma’no', 'man’o', 'm’ano'], answer: 0 },
+          { q: 'Qaysi so‘zda tutuq belgisi ishlatiladi?', options: ['e’lon', 'kitob', 'daftar'], answer: 0 }
+        ]
+      },
+      12: {
+        rule: 'Shakli har xil, ammo ma’nolari bir-biriga yaqin bo‘lgan so‘zlar sinonimlar (ma’nodosh so‘zlar) deyiladi.',
+        note: 'Masalan: chiroyli, go‘zal, zebo, ko‘rkam; tez, chaqqon, ildam.',
+        quiz: [
+          { q: '"Chiroyli" so‘zining sinonimi qaysi?', options: ['Go‘zal', 'Kattagina', 'Yumshoq'], answer: 0 },
+          { q: 'Qaysi qator sinonimlardan iborat?', options: ['tez, chaqqon, ildam', 'katta, kichik', 'olma, anor'], answer: 0 }
+        ]
+      },
+      20: {
+        rule: 'Predmet (shaxs, narsa, joy, hodisa) ma’nosini bildirib, kim?, nima?, qayer? so‘roqlariga javob beradigan so‘z turkumi ot deyiladi.',
+        note: 'Otlar atoqli va turdosh turlarga bo‘linadi (masalan: Toshkent, Navoiy — atoqli; kitob, daryo — turdosh).',
+        quiz: [
+          { q: 'Ot so‘z turkumi qaysi so‘roqlarga javob beradi?', options: ['Kim?, nima?, qayer?', 'Qanday?, qanaqa?', 'Nechta?, nechanchi?'], answer: 0 },
+          { q: 'Atoqli otni aniqlang:', options: ['Samarqand', 'shahar', 'daraxt'], answer: 0 }
+        ]
+      }
+    };
+
+    const MATH_TOPICS = [
+      'Natural sonlar va amallar', 'Bo‘linish alomatlari', 'EKUK va EKUB tushunchalari',
+      'Oddiy kasrlar va ular ustida amallar', 'O‘nli kasrlar va amallar', 'Foiz va nisbat masalalari',
+      'Butun sonlar. Musbat va manfiy sonlar', 'Ratsional sonlar to‘plami', 'Algebraik ifodalar va sonli qiymati',
+      'Ko‘phadlar va ular ustida amallar', 'Qisqa ko‘paytirish formulalari', 'Kasr-ratsional ifodalar',
+      'Bir noma’lumli chiziqli tenglamalar', 'Chiziqli tenglamalar sistemasi', 'Kvadrat tenglamalar va Diskriminant',
+      'Viyet teoremasi va uning tatbiqi', 'Kvadratga keltiriladigan tenglamalar', 'Tenglamalar sistemasi',
+      'Chiziqli tengsizliklar va intervallar usuli', 'Kvadrat tengsizliklar', 'Modulli tenglama va tengsizliklar',
+      'Progressiyalar: arifmetik progressiya', 'Geometrik progressiya va yig‘indisi', 'Funksiya tushunchasi va grafigi',
+      'Chiziqli funksiya va uning xossalari', 'Kvadrat funksiya (parabola)', 'Daraja va ildiz xossalari',
+      'Ko‘rsatkichli tenglama va tengsizliklar', 'Logarifm tushunchasi va xossalari', 'Logarifmik tenglamalar',
+      'Trigonometrik funksiyalar asoslari', 'Asosiy trigonometrik ayniyatlar', 'Trigonometrik tenglamalar',
+      'Hosilaning geometrik va fizik ma’nosi', 'Hosilani hisoblash qoidalari', 'Boshlang‘ich funksiya va integral',
+      'Planimetriya: nuqta, to‘g‘ri chiziq, burchak', 'Uchburchaklar va ularning belgilari', 'To‘g‘ri burchakli uchburchak. Pifagor teoremasi',
+      'To‘rtburchaklar: parallelogramm, trapetsiya', 'Aylana va doira. Uzunlik va yuza', 'Ko‘pburchaklar yuzi formulalari',
+      'Stereometriya: prizma va parallelepiped', 'Piramida va silindr', 'Konus va shar yuzasi hamda hajmi'
+    ];
+
+    const MATH_DETAILS = {
+      10: {
+        formula: '(a + b)² = a² + 2ab + b²,  (a - b)² = a² - 2ab + b²,  a² - b² = (a - b)(a + b)',
+        note: 'Masalan: 51² = (50 + 1)² = 50² + 2·50·1 + 1² = 2500 + 100 + 1 = 2601.',
+        quiz: [
+          { q: '(x + 3)² ifodasi nimaga teng?', options: ['x² + 6x + 9', 'x² + 3x + 9', 'x² + 9'], answer: 0 },
+          { q: 'a² - 16 ifodani ko‘paytuvchilarga ajrating:', options: ['(a - 4)(a + 4)', '(a - 8)(a + 2)', '(a - 4)²'], answer: 0 }
+        ]
+      },
+      12: {
+        formula: 'ax + b = 0  ⇒  x = -b / a  (a ≠ 0)',
+        note: 'Tenglamaning ikkala tomoniga bir xil sonni qo‘shish yoki ayirish, shuningdek noldan farqli songa ko‘paytirish/bo‘lish tenglamaning ildizini o‘zgartirmaydi.',
+        quiz: [
+          { q: '2x + 8 = 20 tenglamaning ildizini toping:', options: ['x = 6', 'x = 14', 'x = 4'], answer: 0 },
+          { q: '3x - 9 = 0 bo‘lsa, x nechaga teng?', options: ['3', '-3', '9'], answer: 0 }
+        ]
+      },
+      14: {
+        formula: 'ax² + bx + c = 0,  D = b² - 4ac,  x₁,₂ = (-b ± √D) / (2a)',
+        note: 'Agar D > 0 bo‘lsa, tenglama ikkita haqiqiy ildizga; D = 0 bo‘lsa, bitta ildizga; D < 0 bo‘lsa, haqiqiy ildizlarga ega emas.',
+        quiz: [
+          { q: 'x² - 5x + 6 = 0 tenglamaning ildizlari qaysilar?', options: ['2 va 3', '-2 va -3', '1 va 6'], answer: 0 },
+          { q: 'Diskriminant D qanday formula bilan topiladi?', options: ['b² - 4ac', 'b² + 4ac', '2a - b'], answer: 0 }
+        ]
+      },
+      38: {
+        formula: 'c² = a² + b²  (bunda c — gipotenuza, a va b — katetlar)',
+        note: 'Agar katetlar 6 va 8 bo‘lsa, gipotenuza √(6² + 8²) = √100 = 10 ga teng.',
+        quiz: [
+          { q: 'Katetlari 6 va 8 bo‘lgan to‘g‘ri burchakli uchburchak gipotenuzasi nechaga teng?', options: ['10', '14', '12'], answer: 0 },
+          { q: 'Pifagor teoremasi qanday uchburchak uchun o‘rinli?', options: ['To‘g‘ri burchakli uchburchak', 'Teng yonli uchburchak', 'O‘tkir burchakli uchburchak'], answer: 0 }
+        ]
+      }
+    };
+
+    const ONA_TILI_TASKS = [
+      'Berilgan matndan 5 ta ot va 5 ta sifatni ajratib yozing.',
+      'Tutuq belgisi ishlatiladigan 6 ta so‘z topib, ma’nosini izohlang.',
+      'Bir ma’noli va ko‘p ma’noli so‘zlarga 3 tadan misol keltiring.',
+      'Ega va kesimi aniq bo‘lgan 4 ta sodda gap tuzing.'
+    ];
+
+    const MATH_TASKS = [
+      '(a + b)² = a² + 2ab + b² formulasidan foydalanib 51² ni hisoblang.',
+      '2x + 8 = 20 tenglamani yeching va ildizini tekshiring.',
+      'Katetlari 6 sm va 8 sm bo‘lgan to‘g‘ri burchakli uchburchak gipotenuzasini toping.',
+      'Narxi 120 000 so‘m bo‘lgan mahsulot 15% ga arzonlashtirilsa, yangi narxi qancha bo‘ladi?',
+      'Arifmetik progressiyada a₁ = 5, d = 3 bo‘lsa, a₆ ni toping.'
+    ];
+
+    function getEffectiveEnglishTasks(levelKey) {
+      const base = ENGLISH_LEVELS[levelKey]?.tasks || [];
+      const ovArr = getContentOverrides().englishTasks?.[levelKey];
+      return base.map((txt, idx) => (Array.isArray(ovArr) && typeof ovArr[idx] === 'string' && ovArr[idx].trim() !== '') ? ovArr[idx] : txt);
+    }
+
+    function getEffectiveSubjectTasks(subjectKey) {
+      const base = subjectKey === 'onatili' ? ONA_TILI_TASKS : MATH_TASKS;
+      const ovArr = subjectKey === 'onatili' ? getContentOverrides().onatiliTasks : getContentOverrides().mathTasks;
+      return base.map((txt, idx) => (Array.isArray(ovArr) && typeof ovArr[idx] === 'string' && ovArr[idx].trim() !== '') ? ovArr[idx] : txt);
+    }
+
+    function getEffectiveTopicDetail(subjectKey, topicIndex) {
+      const base = subjectKey === 'onatili' ? ONA_TILI_DETAILS[topicIndex] : MATH_DETAILS[topicIndex];
+      const ov = subjectKey === 'onatili'
+        ? getContentOverrides().onatiliDetails?.[topicIndex]
+        : getContentOverrides().mathDetails?.[topicIndex];
+      if (!base && !ov) return null;
+      return {
+        ...(base || {}),
+        ...(ov || {})
+      };
+    }
+
+    function getRoleLabel(role) {
+      if (role === 'admin') return 'Admin';
+      if (role === 'teacher') return 'Ustoz';
+      return "O'quvchi";
+    }
+
+    /* =====================================================================
+       3. AUTENTIFIKATSIYA (2 BOSQICHLI ANIMATSIYALI MODAL)
        ===================================================================== */
     let authMode = 'register';
     let tempPassword = '';
 
-    function openAuthModal(mode) {
+    function openAuthModal(mode = 'register') {
       authMode = mode;
+      tempPassword = '';
       const backdrop = document.getElementById('auth-modal-backdrop');
       const title = document.getElementById('auth-title');
       const subtitle = document.getElementById('auth-subtitle');
       const stepUi = document.getElementById('step-ui');
       const step1Btn = document.getElementById('step1-btn');
 
-      hideAuthError();
       document.getElementById('auth-password').value = '';
       document.getElementById('auth-first-name').value = '';
       document.getElementById('auth-last-name').value = '';
-      backToStep1();
+      hideAuthError();
+
+      document.getElementById('auth-step-1').classList.remove('hidden');
+      document.getElementById('auth-step-2').classList.add('hidden');
+      document.getElementById('ind-step-1').classList.add('active');
+      document.getElementById('ind-step-2').classList.remove('active');
+      document.getElementById('step-progress-bar').style.width = '50%';
 
       if (mode === 'login') {
-        title.textContent = 'Hisobga kirish';
-        subtitle.textContent = 'O‘zingizga biriktirilgan shaxsiy parolni kiriting';
+        title.textContent = 'Akademiyaga kirish';
+        subtitle.textContent = 'Shaxsiy, ustoz yoki admin parolingizni kiriting';
         stepUi.style.display = 'none';
         step1Btn.textContent = 'Kirish →';
       } else {
-        title.textContent = 'Boshlash';
-        subtitle.textContent = '1-qadam: Boshqalarda yo‘q yangi parol yarating';
+        title.textContent = 'Ro‘yxatdan o‘tish';
+        subtitle.textContent = '1-bosqich: Hisobingiz uchun noyob parol o‘ylab toping';
         stepUi.style.display = 'block';
         step1Btn.textContent = 'Davom etish →';
       }
+
       backdrop.classList.add('open');
       setTimeout(() => document.getElementById('auth-password').focus(), 120);
     }
@@ -692,8 +1261,11 @@
       el.textContent = msg;
       el.style.display = 'block';
     }
+
     function hideAuthError() {
-      document.getElementById('auth-error').style.display = 'none';
+      const el = document.getElementById('auth-error');
+      el.style.display = 'none';
+      el.textContent = '';
     }
 
     function togglePassVisibility() {
@@ -708,44 +1280,48 @@
         showAuthError('Parol kamida 4 ta belgidan iborat bo‘lishi kerak.');
         return;
       }
+
       const users = getUsers();
 
       if (authMode === 'login') {
-        const found = users.find(u => u.password === pass);
-        if (!found) {
-          showAuthError('Bunday parolli foydalanuvchi topilmadi. Ro‘yxatdan o‘ting yoki parolni tekshiring.');
+        const matched = users.find(u => u.password === pass);
+        if (!matched) {
+          showAuthError('Bunday parol topilmadi. Qayta tekshiring yoki ro‘yxatdan o‘ting.');
           return;
         }
-        localStorage.setItem(STORAGE_CURRENT_KEY, found.id);
+        setCurrentUser(matched.id);
         closeAuthModal();
         enterApp();
         return;
       }
 
-      const duplicate = users.some(u => u.password.toLowerCase() === pass.toLowerCase());
-      if (duplicate) {
-        showAuthError('Bu parol allaqachon bor, boshqa parol kiriting');
+      const exists = users.some(u => u.password === pass);
+      if (exists) {
+        showAuthError('Bu parol allaqachon band! Iltimos, boshqa noyob parol kiriting.');
         return;
       }
 
       tempPassword = pass;
+      document.getElementById('auth-subtitle').textContent = '2-bosqich: Ism va familiyangizni kiriting';
       document.getElementById('auth-step-1').classList.add('hidden');
-      const s2 = document.getElementById('auth-step-2');
-      s2.classList.remove('hidden');
-      s2.classList.add('slide-in');
+
+      const step2 = document.getElementById('auth-step-2');
+      step2.classList.remove('hidden');
+      step2.classList.remove('slide-in');
+      void step2.offsetWidth;
+      step2.classList.add('slide-in');
 
       document.getElementById('ind-step-1').classList.remove('active');
       document.getElementById('ind-step-2').classList.add('active');
       document.getElementById('step-progress-bar').style.width = '100%';
-      document.getElementById('auth-subtitle').textContent = '2-qadam: Ism va familiyangizni kiriting';
-      setTimeout(() => document.getElementById('auth-first-name').focus(), 100);
+      setTimeout(() => document.getElementById('auth-first-name').focus(), 120);
     }
 
     function backToStep1() {
+      hideAuthError();
+      document.getElementById('auth-subtitle').textContent = '1-bosqich: Hisobingiz uchun noyob parol o‘ylab toping';
       document.getElementById('auth-step-2').classList.add('hidden');
-      const s1 = document.getElementById('auth-step-1');
-      s1.classList.remove('hidden');
-      s1.classList.add('slide-in');
+      document.getElementById('auth-step-1').classList.remove('hidden');
       document.getElementById('ind-step-2').classList.remove('active');
       document.getElementById('ind-step-1').classList.add('active');
       document.getElementById('step-progress-bar').style.width = '50%';
@@ -755,16 +1331,18 @@
       hideAuthError();
       const firstName = document.getElementById('auth-first-name').value.trim();
       const lastName = document.getElementById('auth-last-name').value.trim();
-      if (!firstName || !lastName) {
-        showAuthError('Iltimos, ism va familiyangizni to‘liq kiriting.');
+
+      if (firstName.length < 2 || lastName.length < 2) {
+        showAuthError('Ism va familiyani to‘liq kiriting (kamida 2 ta harf).');
         return;
       }
-      const users = getUsers();
-      if (users.some(u => u.password.toLowerCase() === tempPassword.toLowerCase())) {
-        showAuthError('Bu parol allaqachon bor, boshqa parol kiriting');
+      if (!tempPassword) {
         backToStep1();
+        showAuthError('Avval parolni kiriting.');
         return;
       }
+
+      const users = getUsers();
       const newUser = {
         id: 'user_' + Date.now(),
         firstName,
@@ -774,31 +1352,945 @@
         completed: [],
         mistakes: []
       };
+
       users.push(newUser);
       saveUsers(users);
-      localStorage.setItem(STORAGE_CURRENT_KEY, newUser.id);
+      setCurrentUser(newUser.id);
       closeAuthModal();
       enterApp();
     }
 
     function logout() {
-      localStorage.removeItem(STORAGE_CURRENT_KEY);
+      setCurrentUser(null);
+      activeSubject = null;
       document.getElementById('app-view').style.display = 'none';
       document.getElementById('landing-view').style.display = 'block';
     }
 
     /* =====================================================================
-       3. USTOZGA SO'ROV YUBORISH VA BOSHQARISH
+       4. ILOVA NAVIGATSIYASI, USTOZ PANELI VA PROGRESS
+       ===================================================================== */
+    let activeSubject = null;
+    let activeEnglishLevel = 'beginner';
+    let activeTopicIndex = 0;
+
+    function ensureNavTabsForRole(user) {
+      const nav = document.querySelector('.nav-tabs');
+      if (!nav || !user) return;
+
+      let teacherBtn = document.getElementById('teacher-nav-btn');
+      if (!teacherBtn) {
+        teacherBtn = document.createElement('button');
+        teacherBtn.className = 'nav-tab';
+        teacherBtn.id = 'teacher-nav-btn';
+        teacherBtn.dataset.tab = 'teacher';
+        teacherBtn.setAttribute('onclick', "switchTab('teacher')");
+        teacherBtn.innerHTML = `👨‍🏫 Ustoz paneli <span id="teacher-req-badge" class="badge-count" style="display:none; background:#10b981; color:#03150e;">0</span>`;
+        const adminBtn = document.getElementById('admin-nav-btn');
+        if (adminBtn) nav.insertBefore(teacherBtn, adminBtn);
+        else nav.appendChild(teacherBtn);
+      }
+
+      teacherBtn.style.display = user.role === 'teacher' ? 'inline-flex' : 'none';
+
+      let teacherSec = document.getElementById('view-teacher');
+      if (!teacherSec) {
+        const container = document.querySelector('#app-view .container');
+        teacherSec = document.createElement('section');
+        teacherSec.id = 'view-teacher';
+        teacherSec.className = 'section-view';
+        teacherSec.innerHTML = `
+          <div class="glass-box" style="margin-bottom:24px;">
+            <div class="action-bar">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="switchTab('dashboard')">← Orqaga</button>
+                <div>
+                  <h2 style="font-size:1.5rem;">👨‍🏫 Ustoz paneli</h2>
+                  <p style="color:var(--text-muted); font-size:0.92rem; margin-top:4px;">O‘quvchilar savollariga javob bering va fanlarga yangi misol/masalalar qo‘shing.</p>
+                </div>
+              </div>
+            </div>
+            <div id="teacher-requests-list" style="margin-top:14px;"></div>
+          </div>
+          <div class="glass-box" id="teacher-problem-creator-box"></div>
+        `;
+        if (container) container.appendChild(teacherSec);
+      }
+    }
+
+    function enterApp() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById('landing-view').style.display = 'none';
+      document.getElementById('app-view').style.display = 'block';
+
+      ensureNavTabsForRole(user);
+
+      document.getElementById('header-user-name').textContent = `${user.firstName} ${user.lastName}`;
+      document.getElementById('welcome-heading').textContent = `Xush kelibsiz, ${user.firstName}!`;
+
+      const roleTag = document.getElementById('header-role-tag');
+      const adminBtn = document.getElementById('admin-nav-btn');
+      roleTag.textContent = getRoleLabel(user.role);
+
+      adminBtn.style.display = user.role === 'admin' ? 'inline-flex' : 'none';
+
+      refreshStatsAndBadges();
+      renderStudentRequests();
+      switchTab('dashboard');
+    }
+
+    function goBackOrDashboard() {
+      const workspace = document.getElementById('subject-workspace');
+      if (workspace && workspace.style.display === 'block') {
+        closeSubjectWorkspace();
+      } else {
+        switchTab('dashboard');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.section-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${tabName}`);
+      });
+
+      if (tabName === 'mistakes') renderMistakesView();
+      if (tabName === 'teacher') renderTeacherView();
+      if (tabName === 'admin') renderAdminView();
+      if (tabName === 'dashboard') {
+        refreshStatsAndBadges();
+        renderStudentRequests();
+      }
+    }
+
+    function refreshStatsAndBadges() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const completed = Array.isArray(user.completed) ? user.completed : [];
+      const mistakes = Array.isArray(user.mistakes) ? user.mistakes : [];
+
+      const engCount = completed.filter(k => k.startsWith('english_')).length;
+      const onaCount = completed.filter(k => k.startsWith('onatili_')).length;
+      const mathCount = completed.filter(k => k.startsWith('math_')).length;
+
+      const engPct = Math.min(100, Math.round((engCount / 3) * 100));
+      const onaPct = Math.min(100, Math.round((onaCount / ONA_TILI_TOPICS.length) * 100));
+      const mathPct = Math.min(100, Math.round((mathCount / MATH_TOPICS.length) * 100));
+
+      const totalItems = 3 + ONA_TILI_TOPICS.length + MATH_TOPICS.length;
+      const totalDone = Math.min(3, engCount) + Math.min(ONA_TILI_TOPICS.length, onaCount) + Math.min(MATH_TOPICS.length, mathCount);
+      const overallPct = Math.round((totalDone / totalItems) * 100);
+
+      document.getElementById('prog-english').style.width = `${engPct}%`;
+      document.getElementById('prog-onatili').style.width = `${onaPct}%`;
+      document.getElementById('prog-math').style.width = `${mathPct}%`;
+      document.getElementById('overall-progress-text').textContent = `${overallPct}%`;
+
+      const mBadge = document.getElementById('mistakes-badge');
+      if (mistakes.length > 0) {
+        mBadge.textContent = mistakes.length;
+        mBadge.style.display = 'inline-block';
+      } else {
+        mBadge.style.display = 'none';
+      }
+
+      const pendingCount = getRequests().filter(r => r.status === 'pending').length;
+
+      if (user.role === 'teacher') {
+        const tBadge = document.getElementById('teacher-req-badge');
+        if (tBadge) {
+          tBadge.textContent = pendingCount;
+          tBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      if (user.role === 'admin') {
+        const rBadge = document.getElementById('admin-req-badge');
+        if (pendingCount > 0) {
+          rBadge.textContent = pendingCount;
+          rBadge.style.display = 'inline-block';
+        } else {
+          rBadge.style.display = 'none';
+        }
+      }
+    }
+
+    function markCompleted(key) {
+      const updated = updateCurrentUserData(u => {
+        if (!Array.isArray(u.completed)) u.completed = [];
+        if (!u.completed.includes(key)) u.completed.push(key);
+      });
+      if (updated) refreshStatsAndBadges();
+    }
+
+    function recordMistake(item) {
+      updateCurrentUserData(u => {
+        if (!Array.isArray(u.mistakes)) u.mistakes = [];
+        const exists = u.mistakes.some(m => m.question === item.question);
+        if (!exists) {
+          u.mistakes.unshift({
+            id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            subject: item.subject,
+            question: item.question,
+            userAnswer: item.userAnswer,
+            correctAnswer: item.correctAnswer,
+            date: new Date().toLocaleDateString('uz-UZ')
+          });
+        }
+      });
+      refreshStatsAndBadges();
+    }
+
+    /* =====================================================================
+       5. MISOLLAR VA MASALALARNI QO'SHISH VA TO'G'IRLASH (USTOZ VA ADMIN)
+       ===================================================================== */
+    function renderProblemFormHtml(defaultSubject = 'math', defaultTopicIndex = '', targetContainerId = '') {
+      const topicOptions = (subj) => {
+        if (subj === 'english') return `<option value="">Barcha darajalar (umumiy)</option>`;
+        const list = subj === 'onatili' ? ONA_TILI_TOPICS : MATH_TOPICS;
+        return `<option value="">Barcha mavzular (umumiy)</option>` + list.map((tp, idx) =>
+          `<option value="${idx}" ${String(defaultTopicIndex) === String(idx) ? 'selected' : ''}>#${idx + 1}: ${tp}</option>`
+        ).join('');
+      };
+
+      return `
+        <h3 style="font-size:1.2rem; margin-bottom:6px;">➕ Yangi misol yoki masala qo‘shish</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">O‘quvchilar uchun amaliy misol, masala va yechim/izoh kiriting.</p>
+        <div class="workspace-grid" style="margin-top:0; gap:14px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Fan</label>
+            <select id="prob-subject-${targetContainerId || 'main'}" class="form-input" onchange="updateProblemTopicSelect('${targetContainerId || 'main'}')">
+              <option value="math" ${defaultSubject === 'math' ? 'selected' : ''}>Matematika</option>
+              <option value="onatili" ${defaultSubject === 'onatili' ? 'selected' : ''}>Ona tili</option>
+              <option value="english" ${defaultSubject === 'english' ? 'selected' : ''}>Ingliz tili</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Mavzu (ixtiyoriy)</label>
+            <select id="prob-topic-${targetContainerId || 'main'}" class="form-input">
+              ${topicOptions(defaultSubject)}
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:14px;">
+          <label>Misol yoki masala sharti</label>
+          <textarea id="prob-text-${targetContainerId || 'main'}" rows="3" class="form-input" placeholder="Masalan: Do‘konda 3 kg olma va 2 kg nok olindi. Umumiy narxini hisoblang..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Yechim / Javob / Izoh (ixtiyoriy)</label>
+          <input type="text" id="prob-solution-${targetContainerId || 'main'}" class="form-input" placeholder="Masalan: Javob: 45 000 so‘m. Tushuntirish: ..." />
+        </div>
+        <div id="prob-error-${targetContainerId || 'main'}" class="error-msg"></div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomProblem('${targetContainerId || 'main'}')">✓ Misol / Masalani saqlash</button>
+      `;
+    }
+
+    function updateProblemTopicSelect(suffix) {
+      const subjEl = document.getElementById(`prob-subject-${suffix}`);
+      const topicEl = document.getElementById(`prob-topic-${suffix}`);
+      if (!subjEl || !topicEl) return;
+      const subj = subjEl.value;
+      if (subj === 'english') {
+        topicEl.innerHTML = `<option value="">Barcha darajalar (umumiy)</option>`;
+        return;
+      }
+      const list = subj === 'onatili' ? ONA_TILI_TOPICS : MATH_TOPICS;
+      topicEl.innerHTML = `<option value="">Barcha mavzular (umumiy)</option>` +
+        list.map((tp, idx) => `<option value="${idx}">#${idx + 1}: ${tp}</option>`).join('');
+    }
+
+    function addCustomProblem(suffix) {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+
+      const subj = document.getElementById(`prob-subject-${suffix}`).value;
+      const topicVal = document.getElementById(`prob-topic-${suffix}`).value;
+      const text = document.getElementById(`prob-text-${suffix}`).value.trim();
+      const solution = document.getElementById(`prob-solution-${suffix}`).value.trim();
+      const errEl = document.getElementById(`prob-error-${suffix}`);
+
+      if (text.length < 4) {
+        errEl.textContent = 'Iltimos, misol yoki masala matnini kiriting.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      errEl.style.display = 'none';
+      const list = getCustomProblems();
+      list.unshift({
+        id: 'prob_' + Date.now(),
+        subject: subj,
+        topicIndex: topicVal === '' ? null : Number(topicVal),
+        text,
+        solution,
+        authorName: `${user.firstName} ${user.lastName}`,
+        authorRole: getRoleLabel(user.role),
+        createdAt: new Date().toLocaleDateString('uz-UZ')
+      });
+      saveCustomProblems(list);
+
+      document.getElementById(`prob-text-${suffix}`).value = '';
+      document.getElementById(`prob-solution-${suffix}`).value = '';
+
+      refreshProblemViews();
+    }
+
+    function openEditProblemModal(probId) {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+
+      const prob = getCustomProblems().find(p => p.id === probId);
+      if (!prob) return;
+
+      document.getElementById('edit-prob-id').value = prob.id;
+      document.getElementById('edit-prob-subject').value = prob.subject || 'math';
+      updateEditProblemTopicSelect(prob.topicIndex);
+      document.getElementById('edit-prob-text').value = prob.text || '';
+      document.getElementById('edit-prob-solution').value = prob.solution || '';
+
+      const errEl = document.getElementById('edit-prob-error');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+
+      document.getElementById('edit-problem-modal-backdrop').classList.add('open');
+      setTimeout(() => document.getElementById('edit-prob-text').focus(), 100);
+    }
+
+    function closeEditProblemModal() {
+      document.getElementById('edit-problem-modal-backdrop').classList.remove('open');
+    }
+
+    function updateEditProblemTopicSelect(selectedTopicIndex = '') {
+      const subj = document.getElementById('edit-prob-subject').value;
+      const topicEl = document.getElementById('edit-prob-topic');
+      if (!topicEl) return;
+
+      if (subj === 'english') {
+        topicEl.innerHTML = `<option value="">Barcha darajalar (umumiy)</option>`;
+        return;
+      }
+      const list = subj === 'onatili' ? ONA_TILI_TOPICS : MATH_TOPICS;
+      topicEl.innerHTML = `<option value="">Barcha mavzular (umumiy)</option>` +
+        list.map((tp, idx) =>
+          `<option value="${idx}" ${String(selectedTopicIndex) === String(idx) ? 'selected' : ''}>#${idx + 1}: ${tp}</option>`
+        ).join('');
+    }
+
+    function saveEditedProblem() {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+
+      const probId = document.getElementById('edit-prob-id').value;
+      const subj = document.getElementById('edit-prob-subject').value;
+      const topicVal = document.getElementById('edit-prob-topic').value;
+      const text = document.getElementById('edit-prob-text').value.trim();
+      const solution = document.getElementById('edit-prob-solution').value.trim();
+      const errEl = document.getElementById('edit-prob-error');
+
+      if (text.length < 4) {
+        errEl.textContent = 'Iltimos, misol yoki masala matnini kiriting.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const list = getCustomProblems();
+      const idx = list.findIndex(p => p.id === probId);
+      if (idx === -1) return;
+
+      list[idx] = {
+        ...list[idx],
+        subject: subj,
+        topicIndex: topicVal === '' ? null : Number(topicVal),
+        text,
+        solution,
+        editedBy: `${user.firstName} ${user.lastName} (${getRoleLabel(user.role)})`,
+        editedAt: new Date().toLocaleDateString('uz-UZ')
+      };
+
+      saveCustomProblems(list);
+      closeEditProblemModal();
+      refreshProblemViews();
+    }
+
+    function deleteCustomProblem(probId) {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+      const filtered = getCustomProblems().filter(p => p.id !== probId);
+      saveCustomProblems(filtered);
+      refreshProblemViews();
+    }
+
+    /* --- DARS ICHIDAGI TAYYOR MISOLLAR / TOPSHIRIQLAR / FORMULALARNI TO'G'IRLASH --- */
+    function openEditBuiltinModal(kind, key, index) {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+
+      let currentText = '';
+      let titleText = '✏️ Misol / Topshiriqni to‘g‘irlash';
+      let labelText = 'Matn';
+
+      if (kind === 'english_task') {
+        const tasks = getEffectiveEnglishTasks(key);
+        currentText = tasks[index] || '';
+        titleText = `✏️ Ingliz tili (${ENGLISH_LEVELS[key]?.label || key}) — Topshiriq #${index + 1}`;
+        labelText = 'Amaliy topshiriq matni';
+      } else if (kind === 'subject_task') {
+        const tasks = getEffectiveSubjectTasks(key);
+        currentText = tasks[index] || '';
+        const subjName = key === 'onatili' ? 'Ona tili' : 'Matematika';
+        titleText = `✏️ ${subjName} — Topshiriq / Misol #${index + 1}`;
+        labelText = 'Topshiriq / Misol sharti';
+      } else if (kind === 'topic_formula') {
+        const idxNum = Number(index);
+        const detail = getEffectiveTopicDetail(key, idxNum) || {};
+        currentText = key === 'math'
+          ? (detail.formula || '(a + b)² = a² + 2ab + b²  |  x = (-b ± √(b² - 4ac)) / (2a)')
+          : (detail.rule || '');
+        titleText = `✏️ ${key === 'math' ? 'Formula / Qoida' : 'Qoida'} (#${idxNum + 1}-mavzu)`;
+        labelText = key === 'math' ? 'Formula / qoida matni' : 'Qoida matni';
+      } else if (kind === 'topic_note') {
+        const idxNum = Number(index);
+        const detail = getEffectiveTopicDetail(key, idxNum) || {};
+        currentText = detail.note || '';
+        titleText = `✏️ Izoh va misol (#${idxNum + 1}-mavzu)`;
+        labelText = 'Izoh va misol matni';
+      }
+
+      document.getElementById('builtin-edit-kind').value = kind;
+      document.getElementById('builtin-edit-key').value = key;
+      document.getElementById('builtin-edit-index').value = String(index);
+      document.getElementById('builtin-modal-title').textContent = titleText;
+      document.getElementById('builtin-edit-label').textContent = labelText;
+      document.getElementById('builtin-edit-text').value = currentText;
+
+      const errEl = document.getElementById('builtin-edit-error');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+
+      document.getElementById('edit-builtin-modal-backdrop').classList.add('open');
+      setTimeout(() => document.getElementById('builtin-edit-text').focus(), 100);
+    }
+
+    function closeEditBuiltinModal() {
+      document.getElementById('edit-builtin-modal-backdrop').classList.remove('open');
+    }
+
+    function saveBuiltinContent() {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+
+      const kind = document.getElementById('builtin-edit-kind').value;
+      const key = document.getElementById('builtin-edit-key').value;
+      const index = Number(document.getElementById('builtin-edit-index').value);
+      const val = document.getElementById('builtin-edit-text').value.trim();
+      const errEl = document.getElementById('builtin-edit-error');
+
+      if (val.length < 2) {
+        errEl.textContent = 'Iltimos, bo‘sh bo‘lmagan matn kiriting.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const ov = normalizeOverrides(getContentOverrides());
+
+      if (kind === 'english_task') {
+        const currentArr = getEffectiveEnglishTasks(key);
+        currentArr[index] = val;
+        ov.englishTasks[key] = currentArr;
+      } else if (kind === 'subject_task') {
+        const currentArr = getEffectiveSubjectTasks(key);
+        currentArr[index] = val;
+        if (key === 'onatili') ov.onatiliTasks = currentArr;
+        else ov.mathTasks = currentArr;
+      } else if (kind === 'topic_formula') {
+        const targetMap = key === 'onatili' ? ov.onatiliDetails : ov.mathDetails;
+        const prev = targetMap[index] || {};
+        if (key === 'math') prev.formula = val;
+        else prev.rule = val;
+        targetMap[index] = prev;
+      } else if (kind === 'topic_note') {
+        const targetMap = key === 'onatili' ? ov.onatiliDetails : ov.mathDetails;
+        const prev = targetMap[index] || {};
+        prev.note = val;
+        targetMap[index] = prev;
+      }
+
+      saveContentOverrides(ov);
+      closeEditBuiltinModal();
+      refreshProblemViews();
+    }
+
+    function resetBuiltinContent() {
+      const user = getCurrentUser();
+      if (!isStaffUser(user)) return;
+
+      const kind = document.getElementById('builtin-edit-kind').value;
+      const key = document.getElementById('builtin-edit-key').value;
+      const index = Number(document.getElementById('builtin-edit-index').value);
+      const ov = normalizeOverrides(getContentOverrides());
+
+      if (kind === 'english_task') {
+        const baseArr = [...(ENGLISH_LEVELS[key]?.tasks || [])];
+        if (Array.isArray(ov.englishTasks[key])) {
+          ov.englishTasks[key][index] = baseArr[index] || '';
+        }
+      } else if (kind === 'subject_task') {
+        const baseArr = [...(key === 'onatili' ? ONA_TILI_TASKS : MATH_TASKS)];
+        const arr = key === 'onatili' ? ov.onatiliTasks : ov.mathTasks;
+        if (Array.isArray(arr) && arr.length > index) {
+          arr[index] = baseArr[index] || '';
+        }
+      } else if (kind === 'topic_formula') {
+        const targetMap = key === 'onatili' ? ov.onatiliDetails : ov.mathDetails;
+        if (targetMap[index]) {
+          if (key === 'math') delete targetMap[index].formula;
+          else delete targetMap[index].rule;
+        }
+      } else if (kind === 'topic_note') {
+        const targetMap = key === 'onatili' ? ov.onatiliDetails : ov.mathDetails;
+        if (targetMap[index]) {
+          delete targetMap[index].note;
+        }
+      }
+
+      saveContentOverrides(ov);
+      closeEditBuiltinModal();
+      refreshProblemViews();
+    }
+
+    function refreshProblemViews() {
+      const user = getCurrentUser();
+      if (activeSubject === 'english') renderEnglishWorkspace();
+      else if (activeSubject === 'onatili' || activeSubject === 'math') selectTopic(activeSubject, activeTopicIndex);
+      if (user?.role === 'teacher') renderTeacherView();
+      if (user?.role === 'admin') renderAdminView();
+    }
+
+    function renderCustomProblemsListHtml(subjectKey, topicIndex = null) {
+      const user = getCurrentUser();
+      const canManage = isStaffUser(user);
+      const items = getCustomProblems().filter(p => {
+        if (p.subject !== subjectKey) return false;
+        if (topicIndex === null) return true;
+        return p.topicIndex === null || p.topicIndex === '' || Number(p.topicIndex) === Number(topicIndex);
+      });
+
+      if (items.length === 0) return '';
+
+      return `
+        <div style="margin-top:20px;">
+          <h3 style="margin-bottom:12px;">🧩 Qo‘shimcha misol va masalalar (${items.length} ta)</h3>
+          ${items.map(p => `
+            <div class="task-card" style="border-color:rgba(16,185,129,0.28);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span class="meta-pill">${p.authorName} (${p.authorRole}) • ${p.createdAt}${p.editedAt ? ` • To‘g‘irlangan: ${p.editedAt}` : ''}</span>
+                ${canManage ? `
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-ghost btn-sm" onclick="openEditProblemModal('${p.id}')">✏️ To‘g‘irlash</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteCustomProblem('${p.id}')">O‘chirish</button>
+                  </div>
+                ` : ''}
+              </div>
+              <p style="color:#f8fafc; font-size:0.94rem; font-weight:600;">${p.text}</p>
+              ${p.solution ? `<p style="color:var(--emerald-light); font-size:0.86rem; margin-top:8px;">💡 Yechim / Izoh: ${p.solution}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       6. FANLAR ISH MAYDONI (INGLIZ TILI, ONA TILI, MATEMATIKA)
+       ===================================================================== */
+    function openSubject(subject) {
+      activeSubject = subject;
+      const workspace = document.getElementById('subject-workspace');
+      workspace.style.display = 'block';
+      workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (subject === 'english') {
+        renderEnglishWorkspace();
+      } else if (subject === 'onatili') {
+        activeTopicIndex = 0;
+        renderTopicSubjectWorkspace('onatili', '📚 Ona tili (40 ta mavzu)', ONA_TILI_TOPICS, getEffectiveSubjectTasks('onatili'));
+      } else if (subject === 'math') {
+        activeTopicIndex = 0;
+        renderTopicSubjectWorkspace('math', '📐 Matematika (45 ta mavzu)', MATH_TOPICS, getEffectiveSubjectTasks('math'));
+      }
+    }
+
+    function closeSubjectWorkspace() {
+      activeSubject = null;
+      const workspace = document.getElementById('subject-workspace');
+      workspace.style.display = 'none';
+      workspace.innerHTML = '';
+    }
+
+    /* --- INGLIZ TILI --- */
+    function renderEnglishWorkspace() {
+      const user = getCurrentUser();
+      const canManage = isStaffUser(user);
+      const completed = user?.completed || [];
+      const levelData = ENGLISH_LEVELS[activeEnglishLevel];
+      const effectiveTasks = getEffectiveEnglishTasks(activeEnglishLevel);
+      const workspace = document.getElementById('subject-workspace');
+
+      workspace.innerHTML = `
+        <div class="glass-box">
+          <div class="action-bar">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" onclick="closeSubjectWorkspace()">← Orqaga</button>
+              <h2 style="font-size:1.45rem;">🇬🇧 Ingliz tili lug‘atlari va mashqlar</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('Ingliz tili — ${levelData.label}')">📩 Ustozga so‘rov yuborish</button>
+              <button class="btn btn-primary btn-sm" onclick="completeEnglishLevel()">
+                ${completed.includes('english_' + activeEnglishLevel) ? '✓ Daraja bajarilgan' : 'Darajani tugallash'}
+              </button>
+            </div>
+          </div>
+
+          <div class="level-tabs">
+            ${Object.entries(ENGLISH_LEVELS).map(([key, lvl]) => `
+              <button class="level-btn ${key === activeEnglishLevel ? 'active' : ''}" onclick="selectEnglishLevel('${key}')">
+                ${lvl.label} ${completed.includes('english_' + key) ? '✓' : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="workspace-grid">
+            <div>
+              <h3 style="margin-bottom:12px;">📖 Lug‘atlar (${levelData.label})</h3>
+              <div class="vocab-list">
+                ${levelData.vocab.map(v => `
+                  <div class="vocab-card">
+                    <div>
+                      <div>
+                        <span class="vocab-word">${v.word}</span>
+                        <span class="vocab-pos">${v.pos}</span>
+                        <span class="vocab-phon">${v.phon}</span>
+                      </div>
+                      <div class="vocab-uz">${v.uz}</div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" onclick="speakWord('${v.word.replace(/'/g, "\\'")}')">🔊 Talaffuz</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 style="margin-bottom:12px;">✍️ Amaliy topshiriqlar</h3>
+              ${effectiveTasks.map((t, idx) => `
+                <div class="task-card">
+                  <div class="task-card-head">
+                    <h4>Topshiriq #${idx + 1}</h4>
+                    ${canManage ? `<button class="btn btn-ghost btn-sm" onclick="openEditBuiltinModal('english_task', '${activeEnglishLevel}', ${idx})">✏️ To‘g‘irlash</button>` : ''}
+                  </div>
+                  <p style="color:#cbd5e1; font-size:0.9rem;">${t}</p>
+                </div>
+              `).join('')}
+
+              ${renderCustomProblemsListHtml('english', null)}
+
+              <h3 style="margin:20px 0 10px;">📝 Daraja testi</h3>
+              <div id="eng-quiz-container">
+                ${renderQuizHtml('Ingliz tili', levelData.quiz, 'eng')}
+              </div>
+            </div>
+          </div>
+
+          ${canManage ? `<div class="glass-box" style="margin-top:22px; background:rgba(7,11,18,0.65);">${renderProblemFormHtml('english', '', 'eng_ws')}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function selectEnglishLevel(lvl) {
+      activeEnglishLevel = lvl;
+      renderEnglishWorkspace();
+    }
+
+    function completeEnglishLevel() {
+      markCompleted('english_' + activeEnglishLevel);
+      renderEnglishWorkspace();
+    }
+
+    function speakWord(word) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    /* --- ONA TILI VA MATEMATIKA (40 VA 45 MAVZU) --- */
+    function renderTopicSubjectWorkspace(subjectKey, title, topics, tasks) {
+      const user = getCurrentUser();
+      const canManage = isStaffUser(user);
+      const completed = user?.completed || [];
+      const topicName = topics[activeTopicIndex] || topics[0];
+      const workspace = document.getElementById('subject-workspace');
+
+      const subjectLabel = subjectKey === 'onatili' ? 'Ona tili' : 'Matematika';
+      const topicKey = `${subjectKey}_topic_${activeTopicIndex}`;
+
+      const detail = getEffectiveTopicDetail(subjectKey, activeTopicIndex);
+
+      const formulaText = subjectKey === 'math'
+        ? (detail?.formula || '(a + b)² = a² + 2ab + b²  |  x = (-b ± √(b² - 4ac)) / (2a)')
+        : (detail?.rule || 'Mavzu qoidalarini misollar bilan tahlil qiling va amaliy mashq bajaring.');
+
+      const formulaHtml = `
+        <div class="formula-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <strong>${subjectKey === 'math' ? 'Formula / qoida:' : 'Qoida:'}</strong>
+            ${canManage ? `<button class="btn btn-ghost btn-sm" onclick="openEditBuiltinModal('topic_formula', '${subjectKey}', ${activeTopicIndex})">✏️ To‘g‘irlash</button>` : ''}
+          </div>
+          <div>${formulaText}</div>
+        </div>
+      `;
+
+      const explanationHtml = detail
+        ? `<p><strong>Asosiy tushuncha:</strong> ${detail.rule || detail.formula || formulaText}</p>
+           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+             <p style="flex:1; min-width:220px;"><strong>Izoh va misol:</strong> ${detail.note || ''}</p>
+             ${canManage ? `<button class="btn btn-ghost btn-sm" onclick="openEditBuiltinModal('topic_note', '${subjectKey}', ${activeTopicIndex})">✏️ Misol/Izohni to‘g‘irlash</button>` : ''}
+           </div>`
+        : `<p><strong>${topicName}</strong> — ${subjectLabel} fanining muhim mavzularidan biri. Mavzu davomida asosiy qoidalar, ta’riflar va ularni amaliyotda qo‘llash usullari o‘rganiladi.</p>
+           <p>Har bir savolga javob berishdan oldin qoidani diqqat bilan o‘qing. Savol tug‘ilsa, <strong>"Ustozga so‘rov yuborish"</strong> tugmasi orqali murojaat qiling.</p>`;
+
+      const topicQuiz = detail?.quiz || [
+        {
+          q: `"${topicName}" mavzusi bo‘yicha asosiy qoida qanday qo‘llaniladi?`,
+          options: [
+            'Qoidani tushunib, misollar yordamida amaliy tekshirish orqali',
+            'Faqat yodlab, amaliyotda qo‘llamasdan',
+            'Qoidani o‘qimasdan testni taxmin qilish orqali'
+          ],
+          answer: 0
+        },
+        {
+          q: `Mavzuni mustahkamlash uchun eng samarali usul qaysi?`,
+          options: [
+            'Xatolar ustida ishlash va topshiriqlarni bajarish',
+            'Darsni yarim tashlab qo‘yish'
+          ],
+          answer: 0
+        }
+      ];
+
+      workspace.innerHTML = `
+        <div class="glass-box">
+          <div class="action-bar">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" onclick="closeSubjectWorkspace()">← Orqaga</button>
+              <h2 style="font-size:1.45rem;">${title}</h2>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('${subjectLabel} — ${topicName.replace(/'/g, "\\'")}')">📩 Ustozga so‘rov yuborish</button>
+              <button class="btn btn-primary btn-sm" onclick="completeCurrentTopic('${subjectKey}')">
+                ${completed.includes(topicKey) ? '✓ Mavzu bajarilgan' : 'Mavzuni tugallash'}
+              </button>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <div class="glass-box" style="background:rgba(7,11,18,0.6);">
+              <span class="topic-num">MAVZU #${activeTopicIndex + 1} / ${topics.length}</span>
+              <h3 style="font-size:1.3rem; margin-top:6px;">${topicName}</h3>
+              ${formulaHtml}
+              <div class="theory-text">
+                ${explanationHtml}
+              </div>
+
+              ${renderCustomProblemsListHtml(subjectKey, activeTopicIndex)}
+
+              <h4 style="margin-top:20px; margin-bottom:10px;">📝 Mavzu bo‘yicha test</h4>
+              <div id="topic-quiz-box">${renderQuizHtml(subjectLabel, topicQuiz, 'topic')}</div>
+            </div>
+
+            <div>
+              <h3 style="margin-bottom:12px;">✍️ Fan bo‘yicha amaliy topshiriqlar va misollar</h3>
+              ${tasks.map((t, idx) => `
+                <div class="task-card">
+                  <div class="task-card-head">
+                    <h4>Topshiriq / Misol #${idx + 1}</h4>
+                    ${canManage ? `<button class="btn btn-ghost btn-sm" onclick="openEditBuiltinModal('subject_task', '${subjectKey}', ${idx})">✏️ To‘g‘irlash</button>` : ''}
+                  </div>
+                  <p style="color:#cbd5e1; font-size:0.9rem;">${t}</p>
+                </div>
+              `).join('')}
+
+              <h3 style="margin:18px 0 8px;">📋 Barcha mavzular ro‘yxati (${topics.length} ta)</h3>
+              <div class="topics-grid" style="max-height:360px; overflow-y:auto; padding-right:4px;">
+                ${topics.map((tp, i) => {
+                  const isDone = completed.includes(`${subjectKey}_topic_${i}`);
+                  const isActive = i === activeTopicIndex;
+                  return `
+                    <div class="topic-item ${isDone ? 'completed' : ''}" style="${isActive ? 'border-color:var(--emerald); background:rgba(16,185,129,0.12);' : ''}" onclick="selectTopic('${subjectKey}', ${i})">
+                      <span class="topic-num">#${i + 1} ${isDone ? '• ✓' : ''}</span>
+                      <strong style="font-size:0.9rem; color:#f8fafc;">${tp}</strong>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${canManage ? `<div class="glass-box" style="margin-top:22px; background:rgba(7,11,18,0.65);">${renderProblemFormHtml(subjectKey, activeTopicIndex, 'topic_ws')}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function selectTopic(subjectKey, index) {
+      activeTopicIndex = index;
+      if (subjectKey === 'onatili') {
+        renderTopicSubjectWorkspace('onatili', '📚 Ona tili (40 ta mavzu)', ONA_TILI_TOPICS, getEffectiveSubjectTasks('onatili'));
+      } else {
+        renderTopicSubjectWorkspace('math', '📐 Matematika (45 ta mavzu)', MATH_TOPICS, getEffectiveSubjectTasks('math'));
+      }
+    }
+
+    function completeCurrentTopic(subjectKey) {
+      markCompleted(`${subjectKey}_topic_${activeTopicIndex}`);
+      selectTopic(subjectKey, activeTopicIndex);
+    }
+
+    /* --- TEST TIZIMI VA XATOLARNI QAYD ETISH --- */
+    function renderQuizHtml(subjectName, questions, prefix) {
+      return questions.map((item, qIdx) => `
+        <div class="task-card" id="${prefix}-q-${qIdx}">
+          <div class="task-card-head">
+            <h4>${qIdx + 1}. ${item.q}</h4>
+          </div>
+          ${item.options.map((opt, oIdx) => `
+            <button type="button" class="quiz-option" onclick="checkQuizOption('${subjectName.replace(/'/g, "\\'")}', '${prefix}', ${qIdx}, ${oIdx}, ${item.answer}, '${item.q.replace(/'/g, "\\'")}', '${item.options[item.answer].replace(/'/g, "\\'")}')">
+              ${opt}
+            </button>
+          `).join('')}
+          <div id="${prefix}-fb-${qIdx}" style="font-size:0.85rem; margin-top:8px;"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizOption(subjectName, prefix, qIdx, chosenIdx, correctIdx, questionText, correctText) {
+      const card = document.getElementById(`${prefix}-q-${qIdx}`);
+      const fb = document.getElementById(`${prefix}-fb-${qIdx}`);
+      const buttons = card.querySelectorAll('.quiz-option');
+
+      buttons.forEach((b, idx) => {
+        b.classList.remove('selected', 'correct', 'wrong');
+        if (idx === correctIdx) b.classList.add('correct');
+      });
+
+      if (chosenIdx === correctIdx) {
+        fb.style.color = 'var(--emerald-light)';
+        fb.textContent = '✓ To‘g‘ri javob!';
+      } else {
+        buttons[chosenIdx].classList.add('wrong');
+        fb.style.color = '#fca5a5';
+        fb.textContent = `✕ Xato! To‘g‘ri javob: "${correctText}". Savol "Xatolar ustida ishlash" bo‘limiga qo‘shildi.`;
+        recordMistake({
+          subject: subjectName,
+          question: questionText,
+          userAnswer: buttons[chosenIdx].textContent.trim(),
+          correctAnswer: correctText
+        });
+      }
+    }
+
+    /* =====================================================================
+       7. XATOLAR USTIDA ISHLASH BO'LIMI
+       ===================================================================== */
+    function renderMistakesView() {
+      const user = getCurrentUser();
+      const container = document.getElementById('mistakes-list');
+      const mistakes = user?.mistakes || [];
+
+      if (mistakes.length === 0) {
+        container.innerHTML = `
+          <div class="task-card" style="text-align:center; padding:28px;">
+            <p style="color:var(--emerald-light); font-weight:700;">Ajoyib! Hozircha xatolar ro‘yxati bo‘sh.</p>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">Testlarda xato javob berilsa, shu yerda ko‘rinadi.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = mistakes.map(m => `
+        <div class="task-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="meta-pill">${m.subject} • ${m.date}</span>
+            <button class="btn btn-ghost btn-sm" onclick="removeSingleMistake('${m.id}')">✓ Tushundim (O‘chirish)</button>
+          </div>
+          <h4>${m.question}</h4>
+          <p style="color:#fca5a5; font-size:0.88rem; margin-top:6px;">Sizning javobingiz: <strong>${m.userAnswer}</strong></p>
+          <p style="color:var(--emerald-light); font-size:0.88rem; margin-top:4px;">To‘g‘ri javob: <strong>${m.correctAnswer}</strong></p>
+        </div>
+      `).join('');
+    }
+
+    function removeSingleMistake(id) {
+      updateCurrentUserData(u => {
+        u.mistakes = (u.mistakes || []).filter(m => m.id !== id);
+      });
+      renderMistakesView();
+      refreshStatsAndBadges();
+    }
+
+    function clearMistakes() {
+      updateCurrentUserData(u => {
+        u.mistakes = [];
+      });
+      renderMistakesView();
+      refreshStatsAndBadges();
+    }
+
+    /* =====================================================================
+       8. USTOZGA SO'ROV, USTOZ PANELI VA ADMIN PANEL
        ===================================================================== */
     let currentRequestContext = 'Umumiy bo‘lim';
 
-    function openTeacherRequestModal(contextLabel) {
-      currentRequestContext = contextLabel || 'Umumiy bo‘lim';
-      document.getElementById('req-context-label').textContent = `Kontekst: ${currentRequestContext}`;
-      document.getElementById('req-message').value = '';
-      document.getElementById('req-error').style.display = 'none';
+    function ensureRequestTypeOptions() {
+      const sel = document.getElementById('req-type');
+      if (!sel) return;
+      const hasTeacherOpt = Array.from(sel.options).some(o => o.value === 'Ustoz bo‘lish arizasi');
+      if (!hasTeacherOpt) {
+        const opt = document.createElement('option');
+        opt.value = 'Ustoz bo‘lish arizasi';
+        opt.textContent = '🎓 Ustoz bo‘lish uchun so‘rov / ariza';
+        sel.appendChild(opt);
+      }
+    }
+
+    function openTeacherRequestModal(contextLabel = 'Umumiy bo‘lim', presetType = '') {
+      ensureRequestTypeOptions();
+      currentRequestContext = contextLabel;
+      document.getElementById('req-context-label').textContent = `Bo‘lim / Mavzu: ${contextLabel}`;
+      const sel = document.getElementById('req-type');
+      const msgEl = document.getElementById('req-message');
+
+      if (presetType) {
+        sel.value = presetType;
+        msgEl.placeholder = 'Qaysi fan bo‘yicha ustoz bo‘lmoqchisiz, tajribangiz va o‘zingiz haqingizda yozing...';
+      } else {
+        sel.selectedIndex = 0;
+        msgEl.placeholder = 'Qaysi joyi tushunarsiz bo‘ldi yoki ustozga qanday so‘rov yubormoqchisiz?';
+      }
+
+      msgEl.value = '';
+      const errEl = document.getElementById('req-error');
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+
       document.getElementById('request-modal-backdrop').classList.add('open');
-      setTimeout(() => document.getElementById('req-message').focus(), 100);
+      setTimeout(() => msgEl.focus(), 100);
     }
 
     function closeTeacherRequestModal() {
@@ -808,12 +2300,12 @@
     function submitTeacherRequest() {
       const user = getCurrentUser();
       const errEl = document.getElementById('req-error');
-      const msg = document.getElementById('req-message').value.trim();
-      const reqType = document.getElementById('req-type').value;
+      const type = document.getElementById('req-type').value;
+      const message = document.getElementById('req-message').value.trim();
 
       if (!user) return;
-      if (!msg) {
-        errEl.textContent = 'Iltimos, ustozga yubormoqchi bo‘lgan so‘rovingizni yozing.';
+      if (message.length < 4) {
+        errEl.textContent = 'Iltimos, so‘rov yoki arizangizni batafsilroq yozing.';
         errEl.style.display = 'block';
         return;
       }
@@ -823,804 +2315,281 @@
         id: 'req_' + Date.now(),
         userId: user.id,
         studentName: `${user.firstName} ${user.lastName}`,
-        context: currentRequestContext,
-        type: reqType,
-        message: msg,
-        status: 'pending',
+        context: type === 'Ustoz bo‘lish arizasi' ? 'Ustozlikka ariza' : currentRequestContext,
+        type,
+        message,
         reply: '',
+        status: 'pending',
         createdAt: new Date().toLocaleString('uz-UZ')
       });
       saveRequests(reqs);
+
       closeTeacherRequestModal();
-      renderStudentRequestsUI();
-      if (user.role === 'admin') renderAdminUI();
-      alert('So‘rovingiz ustozga yuborildi!');
+      renderStudentRequests();
+      refreshStatsAndBadges();
+      if (user.role === 'teacher') renderTeacherView();
+      if (user.role === 'admin') renderAdminView();
     }
 
-    function renderStudentRequestsUI() {
+    function renderStudentRequests() {
       const user = getCurrentUser();
       const container = document.getElementById('student-requests-list');
       if (!user || !container) return;
 
-      const mine = getRequests().filter(r => r.userId === user.id);
-      if (mine.length === 0) {
-        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Siz hali ustozga so‘rov yubormagansiz. Savol yoki yordam kerak bo‘lsa, yuqoridagi tugmani bosing.</p>`;
+      const myReqs = getRequests().filter(r => r.userId === user.id);
+      const canApplyTeacher = user.role === 'student';
+
+      const actionButtonsHtml = `
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${canApplyTeacher ? `<button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('Ustozlikka ariza', 'Ustoz bo‘lish arizasi')">🎓 Ustoz bo‘lish uchun so‘rov</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="openTeacherRequestModal('Dars / Savol')">+ Yangi so‘rov</button>
+        </div>
+      `;
+
+      const parentBox = document.getElementById('student-requests-box');
+      if (parentBox) {
+        const headerRow = parentBox.querySelector('div');
+        if (headerRow) {
+          headerRow.innerHTML = `
+            <h3>📩 Mening so‘rovlarim va ustozlik arizalarim</h3>
+            ${actionButtonsHtml}
+          `;
+        }
+      }
+
+      if (myReqs.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Siz hali so‘rov yubormagansiz. Ustozga savol yuborish yoki ustoz bo‘lish uchun ariza qoldirishingiz mumkin.</p>`;
         return;
       }
 
-      container.innerHTML = mine.map(r => `
+      container.innerHTML = myReqs.map(r => `
         <div class="task-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
             <div>
-              <span class="topic-num">${r.type} • ${r.context}</span>
-              <span style="color:var(--text-muted); font-size:0.78rem; margin-left:8px;">${r.createdAt}</span>
+              <strong>${r.type}</strong>
+              <span class="meta-pill" style="margin-left:6px;">${r.context}</span>
             </div>
-            <span class="${r.status === 'done' ? 'status-done' : 'status-pending'}">
-              ${r.status === 'done' ? 'Javob berilgan' : 'Ko‘rib chiqilmoqda'}
+            <span class="${r.status === 'answered' ? 'status-done' : 'status-pending'}">
+              ${r.status === 'answered' ? 'Ko‘rib chiqildi' : 'Kutilmoqda'}
             </span>
           </div>
-          <p style="font-size:0.94rem; color:#f1f5f9;">${r.message}</p>
-          ${r.reply ? `<div class="formula-box" style="margin-top:10px; margin-bottom:0;">Ustoz javobi: ${r.reply}</div>` : ''}
+          <p style="color:#e2e8f0; font-size:0.92rem;">${r.message}</p>
+          <p style="color:var(--text-muted); font-size:0.78rem; margin-top:6px;">Yuborilgan: ${r.createdAt}</p>
+          ${r.reply ? `
+            <div style="margin-top:10px; padding:10px 14px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid var(--border-emerald);">
+              <strong style="color:var(--emerald-light); font-size:0.84rem;">Admin / Ustoz javobi:</strong>
+              <p style="color:#f1f5f9; font-size:0.9rem; margin-top:4px;">${r.reply}</p>
+            </div>
+          ` : ''}
         </div>
       `).join('');
     }
 
-    function replyToRequest(reqId) {
-      const input = document.getElementById(`reply-input-${reqId}`);
-      const replyText = input ? input.value.trim() : '';
-      const reqs = getRequests().map(r => {
-        if (r.id === reqId) {
-          return { ...r, reply: replyText || 'So‘rovingiz qabul qilindi va ko‘rib chiqildi.', status: 'done' };
-        }
-        return r;
-      });
-      saveRequests(reqs);
-      renderAdminUI();
-      renderStudentRequestsUI();
-    }
+    function renderTeacherView() {
+      const currentUser = getCurrentUser();
+      if (!currentUser || currentUser.role !== 'teacher') return;
 
-    /* =====================================================================
-       4. O'QUV DASTURLARI (INGLIZ TILI 3 DARAJA, ONA TILI 40, MATEMATIKA 45)
-       ===================================================================== */
-    const ENGLISH_LEVELS = [
-      {
-        id: 'eng_1',
-        level: '1-daraja: Beginner (Boshlang‘ich)',
-        words: [
-          { w: 'aerobics', pos: 'n', ph: '/eəˈrəʊbɪks/', uz: 'aerobika, ritmik gimnastika' },
-          { w: 'blog', pos: 'n', ph: '/blɒɡ/', uz: 'blog, internet kundalik' },
-          { w: 'busy', pos: 'adj', ph: '/ˈbɪzi/', uz: 'band, gavjum' },
-          { w: 'camping', pos: 'n', ph: '/ˈkæmpɪŋ/', uz: 'chodirda dam olish' },
-          { w: 'cards', pos: 'n', ph: '/kɑːdz/', uz: 'karta o‘yini' },
-          { w: 'chat', pos: 'v', ph: '/tʃæt/', uz: 'suhbatlashmoq' },
-          { w: 'chess', pos: 'n', ph: '/tʃes/', uz: 'shaxmat' },
-          { w: 'cloudy', pos: 'adj', ph: '/ˈklaʊdi/', uz: 'bulutli' },
-          { w: 'coffee', pos: 'n', ph: '/ˈkɒfi/', uz: 'qahva' },
-          { w: 'cold', pos: 'adj', ph: '/kəʊld/', uz: 'sovuq' },
-          { w: 'computer game', pos: 'n', ph: '/kəmˈpjuːtə ɡeɪm/', uz: 'kompyuter o‘yini' },
-          { w: 'dream', pos: 'n', ph: '/driːm/', uz: 'orzu, tush' },
-          { w: 'early', pos: 'adj', ph: '/ˈɜːli/', uz: 'erta' },
-          { w: 'exercise', pos: 'n', ph: '/ˈeksəsaɪz/', uz: 'jismoniy mashq' },
-          { w: 'family', pos: 'n', ph: '/ˈfæməli/', uz: 'oila' },
-          { w: 'homework', pos: 'n', ph: '/ˈhəʊmwɜːk/', uz: 'uy vazifasi' },
-          { w: 'housework', pos: 'n', ph: '/ˈhaʊswɜːk/', uz: 'uy yumushlari' },
-          { w: 'make a list', pos: 'phr', ph: '/meɪk ə ˈlɪst/', uz: 'ro‘yxat tuzmoq' },
-          { w: 'make plans', pos: 'phr', ph: '/meɪk ˈplænz/', uz: 'reja tuzmoq' },
-          { w: 'meal', pos: 'n', ph: '/miːl/', uz: 'ovqat, taom' }
-        ],
-        tasks: [
-          { type: 'write', prompt: '1-topshiriq (Tarjima yozing): "uy vazifasi" so‘zini ingliz tilida yozing:', answer: 'homework' },
-          { type: 'fill', prompt: '2-topshiriq (Gapni to‘ldiring): I always _____ before going to the supermarket. (ro‘yxat tuzaman)', answer: 'make a list' },
-          { type: 'write', prompt: '3-topshiriq (O‘zbekchaga o‘giring): "cloudy" so‘zining ma’nosini yozing:', answer: 'bulutli' }
-        ]
-      },
-      {
-        id: 'eng_2',
-        level: '2-daraja: Elementary (Asosiy)',
-        words: [
-          { w: 'pavement artist', pos: 'n', ph: '/ˈpeɪvmənt ˌɑːtɪst/', uz: 'yo‘lak rassomi' },
-          { w: 'pedestrian area', pos: 'n', ph: '/pəˈdestriən ˌeəriə/', uz: 'piyodalar hududi' },
-          { w: 'play area', pos: 'n', ph: '/ˈpleɪ ˌeəriə/', uz: 'o‘yin maydonchasi' },
-          { w: 'project', pos: 'n', ph: '/ˈprɒdʒekt/', uz: 'loyiha' },
-          { w: 'publisher', pos: 'n', ph: '/ˈpʌblɪʃə(r)/', uz: 'nashriyotchi' },
-          { w: 'recycle', pos: 'v', ph: '/ˌriːˈsaɪkl/', uz: 'qayta ishlamoq' },
-          { w: 'robot', pos: 'n', ph: '/ˈrəʊbɒt/', uz: 'robot' },
-          { w: 'rubbish', pos: 'n', ph: '/ˈrʌbɪʃ/', uz: 'chiqindi, axlat' },
-          { w: 'rug', pos: 'n', ph: '/rʌɡ/', uz: 'gilamcha' },
-          { w: 'safe', pos: 'adj', ph: '/seɪf/', uz: 'xavfsiz' },
-          { w: 'satellite dish', pos: 'n', ph: '/ˈsætəlaɪt dɪʃ/', uz: 'sun’iy yo‘ldosh antennasi' },
-          { w: 'shop display', pos: 'n', ph: '/ˈʃɒp dɪˌspleɪ/', uz: 'do‘kon vitrinasi' },
-          { w: 'shopper', pos: 'n', ph: '/ˈʃɒpə(r)/', uz: 'xaridor' },
-          { w: 'solution', pos: 'n', ph: '/səˈluːʃn/', uz: 'yechim' },
-          { w: 'statue', pos: 'n', ph: '/ˈstætʃuː/', uz: 'haykal' },
-          { w: 'strange', pos: 'adj', ph: '/streɪndʒ/', uz: 'g‘alati, notanish' },
-          { w: 'street cleaner', pos: 'n', ph: '/ˈstriːt ˌkliːnə(r)/', uz: 'ko‘cha tozalovchi' },
-          { w: 'towel', pos: 'n', ph: '/ˈtaʊəl/', uz: 'sochiq' },
-          { w: 'tower block', pos: 'n', ph: '/ˈtaʊə blɒk/', uz: 'ko‘p qavatli bino' },
-          { w: 'wardrobe', pos: 'n', ph: '/ˈwɔːdrəʊb/', uz: 'kiyim javoni' }
-        ],
-        tasks: [
-          { type: 'write', prompt: '1-topshiriq (Tarjima yozing): "qayta ishlamoq" fe’lini ingliz tilida yozing:', answer: 'recycle' },
-          { type: 'fill', prompt: '2-topshiriq (Gapni to‘ldiring): Cars cannot enter the _____. (piyodalar hududi)', answer: 'pedestrian area' },
-          { type: 'write', prompt: '3-topshiriq (O‘zbekchaga o‘giring): "solution" so‘zining tarjimasini yozing:', answer: 'yechim' }
-        ]
-      },
-      {
-        id: 'eng_3',
-        level: '3-daraja: Pre-Intermediate (O‘rta-quyi)',
-        words: [
-          { w: 'architect', pos: 'n', ph: '/ˈɑːkɪtekt/', uz: 'me’mor' },
-          { w: 'CCTV camera', pos: 'n', ph: '/ˌsiː siː tiː ˈviː ˌkæmərə/', uz: 'kuzatuv kamerasi' },
-          { w: 'chest of drawers', pos: 'n', ph: '/ˌtʃest əv ˈdrɔːz/', uz: 'tortmali shkaf, komod' },
-          { w: 'collect', pos: 'v', ph: '/kəˈlekt/', uz: 'yig‘moq, to‘plamoq' },
-          { w: 'crowded', pos: 'adj', ph: '/ˈkraʊdɪd/', uz: 'odam gavjum' },
-          { w: 'destroy', pos: 'v', ph: '/dɪˈstrɔɪ/', uz: 'vayron qilmoq' },
-          { w: 'dull', pos: 'adj', ph: '/dʌl/', uz: 'zerikarli, xira' },
-          { w: 'household possessions', pos: 'n pl', ph: '/ˌhaʊshəʊld pəˈzeʃnz/', uz: 'uy-ro‘zg‘or buyumlari' },
-          { w: 'industry', pos: 'n', ph: '/ˈɪndəstri/', uz: 'sanoat' },
-          { w: 'lively', pos: 'adj', ph: '/ˈlaɪvli/', uz: 'jo‘shqin, gavjum' },
-          { w: 'location', pos: 'n', ph: '/ləʊˈkeɪʃn/', uz: 'joylashuv, manzil' },
-          { w: 'maze', pos: 'n', ph: '/meɪz/', uz: 'labirint' },
-          { w: 'narrow', pos: 'adj', ph: '/ˈnærəʊ/', uz: 'tor' },
-          { w: 'navigation', pos: 'n', ph: '/ˌnævɪˈɡeɪʃn/', uz: 'yo‘l ko‘rsatish, navigatsiya' },
-          { w: 'outdoors', pos: 'adv', ph: '/ˌaʊtˈdɔːz/', uz: 'ochiq havoda, tashqarida' },
-          { w: 'pleasant', pos: 'adj', ph: '/ˈpleznt/', uz: 'yoqimli' },
-          { w: 'psychologist', pos: 'n', ph: '/saɪˈkɒlədʒɪst/', uz: 'psixolog' },
-          { w: 'relationship', pos: 'n', ph: '/rɪˈleɪʃnʃɪp/', uz: 'munosabat' },
-          { w: 'snowfall', pos: 'n', ph: '/ˈsnəʊfɔːl/', uz: 'qor yog‘ishi' },
-          { w: 'uncomfortable', pos: 'adj', ph: '/ʌnˈkʌmftəbl/', uz: 'noqulay' }
-        ],
-        tasks: [
-          { type: 'write', prompt: '1-topshiriq (Tarjima yozing): "me’mor" so‘zini ingliz tilida yozing:', answer: 'architect' },
-          { type: 'fill', prompt: '2-topshiriq (Gapni to‘ldiring): The city center is very _____ on weekends. (gavjum)', answer: 'crowded' },
-          { type: 'write', prompt: '3-topshiriq (O‘zbekchaga o‘giring): "narrow" sifatining ma’nosini yozing:', answer: 'tor' }
-        ]
-      }
-    ];
+      const reqContainer = document.getElementById('teacher-requests-list');
+      const studentReqs = getRequests().filter(r => r.type !== 'Ustoz bo‘lish arizasi');
 
-    const ONA_TILI_TOPICS = [
-      "Fonetika va nutq tovushlari", "Unli tovushlar tasnifi", "Undosh tovushlar va ularning turlari", "Bo‘g‘in va uning turlari",
-      "Urg‘u va ohang", "Imlo qoidalari: unlilar imlosi", "Undoshlar imlosi va qo‘sh undoshlar", "Tutuk belgisi (’) va uning vazifasi",
-      "Bosh harflar imlosi", "Qo‘shib va ajratib yozish qoidalari", "Leksikologiya: so‘zning o‘z va ko‘chma ma’nosi", "Sinonimlar (ma’nodosh so‘zlar)",
-      "Antonimlar (zid ma’noli so‘zlar)", "Omonimlar (shakldosh so‘zlar)", "Paronimlar (talaffuzi yaqin so‘zlar)", "Iboralar (frazeologizmlar)",
-      "So‘z tarkibi: o‘zak va qo‘shimchalar", "So‘z yasovchi qo‘shimchalar", "Shakl yasovchi qo‘shimchalar", "So‘z turkumlari haqida umumiy ma’lumot",
-      "Ot so‘z turkumi va ma’no turlari", "Otlarda son va egalik qo‘shimchalari", "Kelishik qo‘shimchalari tizimi", "Sifat so‘z turkumi va darajalari",
-      "Son so‘z turkumi va ma’no turlari", "Olmosh so‘z turkumi va turlari", "Fe’l so‘z turkumi va nisbatlari", "Fe’l zamonlari va mayllari",
-      "Ravish so‘z turkumi", "Yordamchi so‘zlar: ko‘makchi", "Bog‘lovchi va uning turlari", "Yuklama va uning imlosi",
-      "Undov, taqlid va modal so‘zlar", "Sintaksis: so‘z birikmasi", "Gap va uning ifoda maqsadiga ko‘ra turlari", "Gapning bosh bo‘laklari: ega va kesim",
-      "Gapning ikkinchi darajali bo‘laklari", "Uyushiq bo‘lakli gaplar", "Qo‘shma gap va uning turlari", "Tinish belgilari (punktuatsiya) qoidalari"
-    ];
-
-    const MATH_TOPICS = [
-      "Natural sonlar va ular ustida amallar", "Bo‘linish belgilari (2, 3, 5, 9, 10)", "Tub va murakkab sonlar", "EKUB va EKUK ni topish",
-      "Oddiy kasrlar va asosiy xossasi", "Oddiy kasrlarni qo‘shish va ayirish", "Oddiy kasrlarni ko‘paytirish va bo‘lish", "O‘nli kasrlar ustida amallar",
-      "Nisbat va proporsiya", "Foizlar va foizga oid masalalar", "Musbat va manfiy sonlar", "Sonning moduli va koordinata o‘qi",
-      "Ratsional sonlar ustida amallar", "Algebraik ifodalar va soddalashtirish", "Bir o‘zgaruvchili chiziqli tenglamalar", "Daraja va uning xossalari",
-      "Birhadlar va ko‘phadlar", "Ko‘phadlarni ko‘paytuvchilarga ajratish", "Qisqa ko‘paytirish formulalari", "Algebraik kasrlar",
-      "Chiziqli funksiya va uning grafigi", "Ikki noma’lumli chiziqli tenglamalar sistemasi", "Kvadrat ildizlar va arifmetik ildiz", "Kvadrat tenglamalar va diskriminant",
-      "Viyet teoremasi", "Kvadrat funksiya va parabola", "Tengsizliklar va sonli oraliqlar", "Chiziqli tengsizliklar sistemasi",
-      "Kvadrat tengsizliklar (intervallar usuli)", "Arifmetik progressiya", "Geometrik progressiya", "Trigonometriya asoslari (sin, cos, tg)",
-      "Asosiy trigonometrik ayniyatlar", "Ko‘rsatkichli tenglamalar", "Logarifm va uning xossalari", "Hosila va uning geometrik ma’nosi",
-      "Boshlang‘ich funksiya va aniqmas integral", "Geometriya: nuqta, to‘g‘ri chiziq, kesma", "Burchaklar va parallel to‘g‘ri chiziqlar", "Uchburchaklar va ularning turlari",
-      "Uchburchak yuzi va Pifagor teoremasi", "To‘rtburchaklar: parallelogramm, romb, trapetsiya", "Aylana va doira uzunligi hamda yuzi", "Ko‘pyoqlar: prizma va piramida",
-      "Aylanish jismlari: silindr, konus va shar"
-    ];
-
-    /* =====================================================================
-       5. TEST VA TOPSHIRIQLAR GENERATORI
-       ===================================================================== */
-    function buildEnglishQuestions(levelObj) {
-      const qs = [];
-      const words = levelObj.words;
-      for (let i = 0; i < 12; i++) {
-        const target = words[i % words.length];
-        const distractors = words.filter(x => x.w !== target.w).sort(() => 0.5 - Math.random()).slice(0, 3);
-        const options = [target.uz, ...distractors.map(d => d.uz)].sort(() => 0.5 - Math.random());
-        qs.push({
-          id: `${levelObj.id}_q_${i}`,
-          subject: 'Ingliz tili',
-          topic: levelObj.level,
-          q: `"${target.w}" (${target.ph}) so‘zining to‘g‘ri tarjimasini toping:`,
-          options,
-          correct: target.uz
-        });
-      }
-      return qs;
-    }
-
-    function buildOnaTiliData(index) {
-      const title = ONA_TILI_TOPICS[index];
-      const num = index + 1;
-      const theory = `
-        <p><strong>${num}-mavzu: ${title}</strong> — o‘zbek tilshunosligining muhim bo‘limlaridan biri bo‘lib, so‘z va gaplarning to‘g‘ri tuzilishi hamda adabiy til me’yorlariga amal qilishni o‘rgatadi.</p>
-        <p><strong>Asosiy qoida:</strong> Ushbu mavzuda so‘zlarning talaffuzi va imlosi o‘rtasidagi farqlar, qo‘shimchalarning to‘g‘ri ulanishi hamda gap tarkibidagi sintaktik vazifasi tahlil qilinadi.</p>
-        <div class="formula-box">Misol: O‘zbek tilida har bir qo‘shimcha o‘zakka muayyan grammatik yoki leksik ma’no yuklaydi.</div>
-      `;
-      const tasks = [
-        { prompt: `1-topshiriq (Tahlil): "${title}" mavzusiga oid 1 ta misol so‘z yoki birikma yozing:`, answer: '*' },
-        { prompt: `2-topshiriq (Imlo): Quyidagi so‘zning to‘g‘ri shaklini yozing: "ma'lumot" yoki "malumot"?`, answer: "ma'lumot" },
-        { prompt: `3-topshiriq (Qo‘shimcha): "Kitob" so‘ziga qaratqich kelishigi qo‘shimchasini qo‘shib yozing:`, answer: 'kitobning' },
-        { prompt: `4-topshiriq (Qoida): O‘zbek adabiy tilida nechta unli tovush bor? (raqamda yozing)`, answer: '6' }
-      ];
-      const questions = [];
-      const bank = [
-        { q: `"${title}" bo‘limi nimani o‘rganadi?`, opts: ['Tilning fonetik, leksik yoki grammatik qonuniyatlarini', 'Faqat chet tillarini', 'Matematik amallarni', 'Kimyoviy reaksiyalarni'], c: 'Tilning fonetik, leksik yoki grammatik qonuniyatlarini' },
-        { q: 'Qaysi qatorda tutuq belgisi (’) to‘g‘ri qo‘llangan?', opts: ["ma'no, a'lo, she'r", "ma'ktab, ki'tob", "o'quvchi, bo'g'in", "da'rvoza, ko'cha"], c: "ma'no, a'lo, she'r" },
-        { q: 'O‘zbek tilida nechta kelishik mavjud?', opts: ['6 ta', '5 ta', '7 ta', '4 ta'], c: '6 ta' },
-        { q: 'Kim? Nima? Qayer? so‘roqlariga javob bo‘luvchi so‘z turkumi qaysi?', opts: ['Ot', 'Sifat', 'Fe’l', 'Ravish'], c: 'Ot' },
-        { q: 'Ma’nodosh so‘zlar tilshunoslikda nima deb ataladi?', opts: ['Sinonimlar', 'Antonimlar', 'Omonimlar', 'Paronimlar'], c: 'Sinonimlar' },
-        { q: 'Zid ma’noli so‘zlar juftligini toping:', opts: ['katta — kichik', 'chiroyli — go‘zal', 'yuz (son) — yuz (a’zo)', 'asr — asir'], c: 'katta — kichik' },
-        { q: 'Qaysi qo‘shimcha ko‘plik ma’nosini bildiradi?', opts: ['-lar', '-ning', '-ga', '-da'], c: '-lar' },
-        { q: 'Gapning bosh bo‘laklari qaysilar?', opts: ['Ega va kesim', 'Aniqlovchi va to‘ldiruvchi', 'Hol va undalma', 'Kirish so‘z'], c: 'Ega va kesim' },
-        { q: 'Har doim bosh harf bilan yoziladigan so‘zlar qaysi?', opts: ['Atoqli otlar (shahar, ism)', 'Turdosh otlar', 'Sifatlar', 'Fe’llar'], c: 'Atoqli otlar (shahar, ism)' },
-        { q: 'Qaysi so‘zda qo‘sh undosh imlosi to‘g‘ri yozilgan?', opts: ['millat, muddat', 'milat, mudat', 'millaat, muddaat', 'millatt, muddatt'], c: 'millat, muddat' },
-        { q: 'Harakat va holatni bildiruvchi mustaqil so‘z turkumi qaysi?', opts: ['Fe’l', 'Son', 'Olmosh', 'Ko‘makchi'], c: 'Fe’l' },
-        { q: 'So‘roq mazmunini bildirgan gap oxiriga qanday tinish belgisi qo‘yiladi?', opts: ['So‘roq belgisi (?)', 'Undov belgisi (!)', 'Vergul (,)', 'Ikki nuqta (:)'], c: 'So‘roq belgisi (?)' }
-      ];
-      bank.forEach((b, i) => {
-        questions.push({
-          id: `onatili_${num}_q_${i}`,
-          subject: 'Ona tili',
-          topic: `${num}-mavzu: ${title}`,
-          q: `${i + 1}. ${b.q}`,
-          options: b.opts,
-          correct: b.c
-        });
-      });
-      return { num, title, theory, tasks, questions };
-    }
-
-    function buildMathData(index) {
-      const title = MATH_TOPICS[index];
-      const num = index + 1;
-      const a = (index % 7) + 2;
-      const b = (index % 5) + 3;
-      const xVal = (index % 6) + 4;
-      const c = a * xVal + b;
-
-      const theory = `
-        <p><strong>${num}-mavzu: ${title}</strong> — matematik tahlil va mantiqiy hisoblashlarning asosiy qismidir.</p>
-        <p>Masalalarni yechishda avval berilgan shartlarni formula ko‘rinishiga keltiramiz va amallar bajarish tartibiga qat’iy rioya qilamiz.</p>
-        <div class="formula-box">Namuna: ${a}x + ${b} = ${c}  ⇒  ${a}x = ${c - b}  ⇒  x = ${xVal}</div>
-      `;
-      const tasks = [
-        { prompt: `1-topshiriq: Tenglamani yeching: ${a}x + ${b} = ${c}. (x ning qiymatini yozing)`, answer: String(xVal) },
-        { prompt: `2-topshiriq: Hisoblang: (${a} × ${b}) + ${num} = ?`, answer: String(a * b + num) },
-        { prompt: `3-topshiriq: Kvadratini toping: ${a + 2}² = ?`, answer: String((a + 2) ** 2) },
-        { prompt: `4-topshiriq: 200 ning ${10 + (index % 4) * 5}% ini hisoblang:`, answer: String(2 * (10 + (index % 4) * 5)) },
-        { prompt: `5-topshiriq: Tomonlari ${a} sm va ${b} sm bo‘lgan to‘g‘ri to‘rtburchak yuzini toping (sm²):`, answer: String(a * b) }
-      ];
-
-      const questions = [];
-      for (let i = 0; i < 10; i++) {
-        const n1 = a + i;
-        const n2 = b + (i % 4) + 1;
-        const ans = n1 * n2 + num;
-        const opts = [String(ans), String(ans + 3), String(ans - 2), String(ans + 7)].sort(() => 0.5 - Math.random());
-        questions.push({
-          id: `math_${num}_q_${i}`,
-          subject: 'Matematika',
-          topic: `${num}-mavzu: ${title}`,
-          q: `${i + 1}. "${title}" mavzusiga oid hisoblash: ${n1} · ${n2} + ${num} ifodaning qiymatini toping:`,
-          options: opts,
-          correct: String(ans)
-        });
-      }
-      return { num, title, theory, tasks, questions };
-    }
-
-    /* =====================================================================
-       6. INTERFEYS, ORQAGA QAYTISH VA DARS JARAYONLARI
-       ===================================================================== */
-    let activeSubject = null;
-    let activeEngLevelIndex = 0;
-    let selectedAnswers = {};
-    let viewState = 'subjects'; // 'subjects' | 'topics' | 'lesson'
-
-    function pushNavHistory(stateObj) {
-      history.pushState(stateObj, '');
-    }
-
-    window.addEventListener('popstate', (event) => {
-      if (!getCurrentUser()) return;
-      const st = event.state;
-      if (!st || st.mode === 'subjects') {
-        closeSubjectWorkspace(false);
-        switchTab('dashboard', false);
-      } else if (st.mode === 'topics') {
-        switchTab('dashboard', false);
-        const listRef = st.subj === 'onatili' ? ONA_TILI_TOPICS : MATH_TOPICS;
-        renderTopicList(st.subj, listRef, false);
-      } else if (st.mode === 'lesson') {
-        switchTab('dashboard', false);
-        openLessonDetail(st.subj, st.idx, false);
-      } else if (st.mode === 'tab') {
-        switchTab(st.tab, false);
-      }
-    });
-
-    function goBackOrDashboard() {
-      if (viewState === 'lesson' && (activeSubject === 'onatili' || activeSubject === 'math')) {
-        const listRef = activeSubject === 'onatili' ? ONA_TILI_TOPICS : MATH_TOPICS;
-        renderTopicList(activeSubject, listRef, true);
-      } else if (viewState === 'topics' || viewState === 'lesson') {
-        closeSubjectWorkspace(true);
+      if (!studentReqs || studentReqs.length === 0) {
+        reqContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Hozircha o‘quvchilardan dars bo‘yicha so‘rovlar yo‘q.</p>`;
       } else {
-        switchTab('dashboard', true);
-      }
-    }
-
-    function closeSubjectWorkspace(recordHistory = true) {
-      activeSubject = null;
-      viewState = 'subjects';
-      const ws = document.getElementById('subject-workspace');
-      ws.style.display = 'none';
-      ws.innerHTML = '';
-      if (recordHistory) pushNavHistory({ mode: 'subjects' });
-    }
-
-    function enterApp() {
-      const user = getCurrentUser();
-      if (!user) return;
-      document.getElementById('landing-view').style.display = 'none';
-      document.getElementById('app-view').style.display = 'block';
-
-      document.getElementById('header-user-name').textContent = `${user.firstName} ${user.lastName}`;
-      document.getElementById('welcome-heading').textContent = `Xush kelibsiz, ${user.firstName}!`;
-      document.getElementById('header-role-tag').textContent = user.role === 'admin' ? 'Admin' : 'O‘quvchi';
-      document.getElementById('admin-nav-btn').style.display = user.role === 'admin' ? 'inline-flex' : 'none';
-
-      refreshProgressUI();
-      renderStudentRequestsUI();
-      renderMistakesUI();
-      if (user.role === 'admin') renderAdminUI();
-    }
-
-    function switchTab(tabName, recordHistory = true) {
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(`view-${tabName}`).classList.add('active');
-
-      if (recordHistory) pushNavHistory({ mode: 'tab', tab: tabName });
-      if (tabName === 'dashboard') renderStudentRequestsUI();
-      if (tabName === 'mistakes') renderMistakesUI();
-      if (tabName === 'admin') renderAdminUI();
-    }
-
-    function refreshProgressUI() {
-      const user = getCurrentUser();
-      if (!user) return;
-      const done = user.completed || [];
-      const engDone = done.filter(id => id.startsWith('eng_')).length;
-      const onaDone = done.filter(id => id.startsWith('onatili_')).length;
-      const mathDone = done.filter(id => id.startsWith('math_')).length;
-
-      const engPct = Math.round((engDone / 3) * 100);
-      const onaPct = Math.round((onaDone / 40) * 100);
-      const mathPct = Math.round((mathDone / 45) * 100);
-      const totalPct = Math.round(((engDone + onaDone + mathDone) / 88) * 100);
-
-      document.getElementById('prog-english').style.width = `${engPct}%`;
-      document.getElementById('prog-onatili').style.width = `${onaPct}%`;
-      document.getElementById('prog-math').style.width = `${mathPct}%`;
-      document.getElementById('overall-progress-text').textContent = `${totalPct}%`;
-
-      const mCount = (user.mistakes || []).length;
-      const badge = document.getElementById('mistakes-badge');
-      badge.style.display = mCount > 0 ? 'inline-block' : 'none';
-      badge.textContent = mCount;
-
-      const pendingReqs = getRequests().filter(r => r.status === 'pending').length;
-      const reqBadge = document.getElementById('admin-req-badge');
-      if (reqBadge) {
-        reqBadge.style.display = pendingReqs > 0 ? 'inline-block' : 'none';
-        reqBadge.textContent = pendingReqs;
-      }
-    }
-
-    function openSubject(subj) {
-      activeSubject = subj;
-      const ws = document.getElementById('subject-workspace');
-      ws.style.display = 'block';
-      ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-      if (subj === 'english') {
-        viewState = 'lesson';
-        pushNavHistory({ mode: 'lesson', subj: 'english', idx: 0 });
-        renderEnglishWorkspace(0);
-      } else if (subj === 'onatili') {
-        renderTopicList('onatili', ONA_TILI_TOPICS, true);
-      } else if (subj === 'math') {
-        renderTopicList('math', MATH_TOPICS, true);
-      }
-    }
-
-    function speakWord(word) {
-      if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(word);
-        u.lang = 'en-US';
-        speechSynthesis.speak(u);
-      }
-    }
-
-    function renderEnglishWorkspace(levelIdx) {
-      activeEngLevelIndex = levelIdx;
-      viewState = 'lesson';
-      selectedAnswers = {};
-      const lvl = ENGLISH_LEVELS[levelIdx];
-      const questions = buildEnglishQuestions(lvl);
-      window._currentQuestions = questions;
-      window._currentLessonId = lvl.id;
-
-      const ws = document.getElementById('subject-workspace');
-      ws.innerHTML = `
-        <div class="glass-box" style="margin-bottom:20px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              <button class="btn btn-ghost btn-sm" onclick="closeSubjectWorkspace(true)">← Orqaga</button>
-              <div>
-                <span class="topic-num">INGLIZ TILI • 3 BOSQICHLI LUG‘AT</span>
-                <h2 style="font-size:1.5rem; margin-top:2px;">${lvl.level}</h2>
-              </div>
-            </div>
-            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-              <button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('Ingliz tili • ${lvl.level}')">📩 Ustozga so‘rov yuborish</button>
-              <div class="level-tabs" style="margin:0;">
-                ${ENGLISH_LEVELS.map((l, idx) => `
-                  <button class="level-btn ${idx === levelIdx ? 'active' : ''}" onclick="renderEnglishWorkspace(${idx})">
-                    ${idx + 1}-bosqich
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="workspace-grid">
-          <div class="glass-box">
-            <h3 style="margin-bottom:14px;">📖 Lug‘at so‘zlari (${lvl.words.length} ta)</h3>
-            <div class="vocab-list">
-              ${lvl.words.map(item => `
-                <div class="vocab-card">
-                  <div>
-                    <div>
-                      <span class="vocab-word">${item.w}</span>
-                      <span class="vocab-pos">${item.pos}</span>
-                      <span class="vocab-phon">${item.ph}</span>
-                    </div>
-                    <div class="vocab-uz">${item.uz}</div>
-                  </div>
-                  <button class="btn btn-ghost btn-sm" onclick="speakWord('${item.w.replace(/'/g, "\\'")}')">🔊</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="glass-box">
-            <h3 style="margin-bottom:14px;">✍️ Amaliy topshiriqlar (3 ta)</h3>
-            ${lvl.tasks.map(t => `
-              <div class="task-card">
-                <h4>${t.prompt}</h4>
-                <input type="text" class="form-input task-input" data-ans="${t.answer}" placeholder="Javobingizni yozing..." />
-              </div>
-            `).join('')}
-            <button class="btn btn-ghost btn-sm" onclick="checkPracticalTasks()">Topshiriqlarni tekshirish</button>
-            <div id="practical-result" style="margin-top:10px; font-size:0.9rem;"></div>
-
-            <hr style="border-color:var(--border); margin:22px 0;" />
-            <h3 style="margin-bottom:12px;">📝 Mavzu testi (12 ta savol)</h3>
-            <div id="quiz-container">${renderQuizHTML(questions)}</div>
-            <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitQuiz()">Testni yakunlash va tekshirish</button>
-            <div id="quiz-result" style="margin-top:14px;"></div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderTopicList(subj, topics, recordHistory = true) {
-      activeSubject = subj;
-      viewState = 'topics';
-      if (recordHistory) pushNavHistory({ mode: 'topics', subj });
-
-      const user = getCurrentUser();
-      const done = user ? user.completed : [];
-      const title = subj === 'onatili' ? 'Ona tili — 40 ta mavzu' : 'Matematika — 45 ta mavzu';
-      const sub = subj === 'onatili'
-        ? 'Har bir mavzuda batafsil tushuntirish, 4 ta amaliy topshiriq va 12 ta test savoli mavjud.'
-        : 'Har bir mavzuda nazariya, formula, 5 ta amaliy topshiriq va 10 ta test savoli mavjud.';
-
-      const ws = document.getElementById('subject-workspace');
-      ws.style.display = 'block';
-      ws.innerHTML = `
-        <div class="glass-box">
-          <div class="action-bar">
-            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              <button class="btn btn-ghost btn-sm" onclick="closeSubjectWorkspace(true)">← Orqaga</button>
-              <div>
-                <h2 style="font-size:1.5rem;">${title}</h2>
-                <p style="color:var(--text-muted); margin-top:4px;">${sub}</p>
-              </div>
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('${subj === 'onatili' ? 'Ona tili' : 'Matematika'}')">📩 Ustozga so‘rov yuborish</button>
-          </div>
-          <div class="topics-grid">
-            ${topics.map((t, idx) => {
-              const id = `${subj}_${idx + 1}`;
-              const isDone = done.includes(id);
-              return `
-                <div class="topic-item ${isDone ? 'completed' : ''}" onclick="openLessonDetail('${subj}', ${idx}, true)">
-                  <div style="display:flex; justify-content:space-between;">
-                    <span class="topic-num">${idx + 1}/${topics.length}-mavzu</span>
-                    <span>${isDone ? '✅ Tugatilgan' : '▶ Boshlash'}</span>
-                  </div>
-                  <strong style="font-size:0.96rem; line-height:1.4;">${t}</strong>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function openLessonDetail(subj, idx, recordHistory = true) {
-      activeSubject = subj;
-      viewState = 'lesson';
-      if (recordHistory) pushNavHistory({ mode: 'lesson', subj, idx });
-
-      selectedAnswers = {};
-      const data = subj === 'onatili' ? buildOnaTiliData(idx) : buildMathData(idx);
-      window._currentQuestions = data.questions;
-      window._currentLessonId = `${subj}_${data.num}`;
-
-      const listRef = subj === 'onatili' ? 'ONA_TILI_TOPICS' : 'MATH_TOPICS';
-      const subjLabel = subj === 'onatili' ? 'ONA TILI' : 'MATEMATIKA';
-      const ws = document.getElementById('subject-workspace');
-      ws.style.display = 'block';
-      ws.innerHTML = `
-        <div class="glass-box" style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <button class="btn btn-ghost btn-sm" onclick="renderTopicList('${subj}', ${listRef}, true)">← Orqaga</button>
-            <div>
-              <span class="topic-num">${subjLabel} • ${data.num}-MAVZU</span>
-              <h2 style="font-size:1.5rem; margin-top:2px;">${data.title}</h2>
-            </div>
-          </div>
-          <button class="btn btn-ghost btn-sm" onclick="openTeacherRequestModal('${subjLabel} • ${data.num}-mavzu: ${data.title.replace(/'/g, "\\'")}')">📩 Ustozga so‘rov yuborish</button>
-        </div>
-
-        <div class="workspace-grid">
-          <div class="glass-box">
-            <h3>📖 Nazariy tushuntirish</h3>
-            <div class="theory-text">${data.theory}</div>
-
-            <hr style="border-color:var(--border); margin:22px 0;" />
-            <h3>✍️ Amaliy topshiriqlar (${data.tasks.length} ta)</h3>
-            <div style="margin-top:12px;">
-              ${data.tasks.map(t => `
-                <div class="task-card">
-                  <h4>${t.prompt}</h4>
-                  <input type="text" class="form-input task-input" data-ans="${t.answer}" placeholder="Javobingizni kiriting..." />
-                </div>
-              `).join('')}
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="checkPracticalTasks()">Topshiriqlarni tekshirish</button>
-            <div id="practical-result" style="margin-top:10px; font-size:0.9rem;"></div>
-          </div>
-
-          <div class="glass-box">
-            <h3 style="margin-bottom:14px;">📝 Mavzu bo‘yicha test (${data.questions.length} ta savol)</h3>
-            <div id="quiz-container">${renderQuizHTML(data.questions)}</div>
-            <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="submitQuiz()">Testni yakunlash va tekshirish</button>
-            <div id="quiz-result" style="margin-top:14px;"></div>
-          </div>
-        </div>
-      `;
-      ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function renderQuizHTML(questions) {
-      return questions.map((q, qIdx) => `
-        <div class="task-card" id="q-card-${qIdx}">
-          <h4>${q.q}</h4>
-          ${q.options.map(opt => `
-            <button type="button" class="quiz-option" data-q="${qIdx}" data-val="${opt.replace(/"/g, '&quot;')}" onclick="selectQuizOption(${qIdx}, this)">
-              ${opt}
-            </button>
-          `).join('')}
-        </div>
-      `).join('');
-    }
-
-    function selectQuizOption(qIdx, btnEl) {
-      document.querySelectorAll(`.quiz-option[data-q="${qIdx}"]`).forEach(b => b.classList.remove('selected'));
-      btnEl.classList.add('selected');
-      selectedAnswers[qIdx] = btnEl.dataset.val;
-    }
-
-    function checkPracticalTasks() {
-      const inputs = document.querySelectorAll('.task-input');
-      let ok = 0;
-      inputs.forEach(inp => {
-        const expected = inp.dataset.ans.trim().toLowerCase();
-        const val = inp.value.trim().toLowerCase();
-        if (val && (expected === '*' || val === expected)) {
-          ok++;
-          inp.style.borderColor = '#10b981';
-        } else {
-          inp.style.borderColor = '#ef4444';
-        }
-      });
-      document.getElementById('practical-result').innerHTML =
-        `<span style="color:var(--emerald-light); font-weight:700;">Natija: ${inputs.length} ta topshiriqdan ${ok} tasi to‘g‘ri bajarildi.</span>`;
-    }
-
-    function submitQuiz() {
-      const questions = window._currentQuestions || [];
-      const user = getCurrentUser();
-      if (!user) return;
-
-      let correctCount = 0;
-      questions.forEach((q, idx) => {
-        const chosen = selectedAnswers[idx];
-        const buttons = document.querySelectorAll(`.quiz-option[data-q="${idx}"]`);
-        buttons.forEach(b => {
-          b.classList.remove('correct', 'wrong');
-          if (b.dataset.val === q.correct) b.classList.add('correct');
-          else if (b.dataset.val === chosen && chosen !== q.correct) b.classList.add('wrong');
-        });
-
-        if (chosen === q.correct) {
-          correctCount++;
-        } else {
-          if (!user.mistakes.some(m => m.id === q.id)) {
-            user.mistakes.push({
-              id: q.id,
-              subject: q.subject,
-              topic: q.topic,
-              q: q.q,
-              options: q.options,
-              correct: q.correct,
-              userAnswer: chosen || 'Belgilanmagan'
-            });
-          }
-        }
-      });
-
-      const pct = Math.round((correctCount / questions.length) * 100);
-      if (pct >= 60 && !user.completed.includes(window._currentLessonId)) {
-        user.completed.push(window._currentLessonId);
-      }
-      updateCurrentUser(user);
-      refreshProgressUI();
-
-      document.getElementById('quiz-result').innerHTML = `
-        <div class="formula-box" style="margin:0;">
-          Test natijasi: <strong>${correctCount} / ${questions.length} (${pct}%)</strong>.
-          ${pct >= 60 ? 'Tabriklaymiz, mavzu o‘zlashtirildi!' : 'Xato qilingan savollar "Xatolar ustida ishlash" bo‘limiga saqlandi.'}
-        </div>
-      `;
-    }
-
-    /* =====================================================================
-       7. XATOLAR USTIDA ISHLASH BO'LIMI
-       ===================================================================== */
-    function renderMistakesUI() {
-      const user = getCurrentUser();
-      const container = document.getElementById('mistakes-list');
-      if (!user || !user.mistakes || user.mistakes.length === 0) {
-        container.innerHTML = `<p style="color:var(--emerald-light); padding:20px 0;">Ajoyib! Hozircha sizda xato qilingan savollar yo‘q.</p>`;
-        return;
-      }
-
-      container.innerHTML = user.mistakes.map((m, idx) => `
-        <div class="task-card" id="mistake-card-${idx}">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <span class="topic-num">${m.subject} • ${m.topic}</span>
-            <span style="font-size:0.8rem; color:#fca5a5;">Avvalgi javob: ${m.userAnswer}</span>
-          </div>
-          <h4>${m.q}</h4>
-          <div style="margin-top:10px;">
-            ${m.options.map(opt => `
-              <button type="button" class="quiz-option" onclick="retryMistake(${idx}, '${opt.replace(/'/g, "\\'")}', this)">
-                ${opt}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function retryMistake(idx, chosen, btnEl) {
-      const user = getCurrentUser();
-      const item = user.mistakes[idx];
-      if (!item) return;
-
-      if (chosen === item.correct) {
-        btnEl.classList.add('correct');
-        setTimeout(() => {
-          user.mistakes.splice(idx, 1);
-          updateCurrentUser(user);
-          refreshProgressUI();
-          renderMistakesUI();
-        }, 650);
-      } else {
-        btnEl.classList.add('wrong');
-      }
-    }
-
-    function clearMistakes() {
-      const user = getCurrentUser();
-      if (!user) return;
-      user.mistakes = [];
-      updateCurrentUser(user);
-      refreshProgressUI();
-      renderMistakesUI();
-    }
-
-    /* =====================================================================
-       8. ADMIN PANEL (ISM FAMILIYA, PAROLLAR VA USTOZ SO'ROVLARI)
-       ===================================================================== */
-    function renderAdminUI() {
-      const users = getUsers();
-      document.getElementById('admin-total-users').textContent = users.length;
-      const tbody = document.getElementById('admin-users-tbody');
-
-      tbody.innerHTML = users.map((u, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${u.firstName} ${u.lastName}</strong></td>
-          <td><span class="pass-badge">${u.password}</span></td>
-          <td><span class="role-tag">${u.role === 'admin' ? 'Admin' : 'O‘quvchi'}</span></td>
-          <td>${(u.completed || []).length} / 88 dars</td>
-          <td>
-            ${u.role !== 'admin'
-              ? `<button class="btn btn-danger btn-sm" onclick="deleteUserByAdmin('${u.id}')">O‘chirish</button>`
-              : '<span style="color:var(--text-muted); font-size:0.82rem;">Asosiy admin</span>'}
-          </td>
-        </tr>
-      `).join('');
-
-      const reqs = getRequests();
-      const reqContainer = document.getElementById('admin-requests-list');
-      if (reqs.length === 0) {
-        reqContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Hozircha o‘quvchilardan kelgan so‘rovlar yo‘q.</p>`;
-      } else {
-        reqContainer.innerHTML = reqs.map(r => `
+        reqContainer.innerHTML = studentReqs.map(r => `
           <div class="task-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
               <div>
-                <strong>${r.studentName}</strong>
-                <span class="topic-num" style="margin-left:8px;">${r.type} • ${r.context}</span>
-                <span style="color:var(--text-muted); font-size:0.78rem; margin-left:8px;">${r.createdAt}</span>
+                <strong style="color:#fff;">${r.studentName}</strong>
+                <span class="meta-pill" style="margin-left:8px;">${r.type}</span>
+                <span class="meta-pill" style="margin-left:4px;">${r.context}</span>
               </div>
-              <span class="${r.status === 'done' ? 'status-done' : 'status-pending'}">
-                ${r.status === 'done' ? 'Javob berilgan' : 'Kutilmoqda'}
+              <span class="${r.status === 'answered' ? 'status-done' : 'status-pending'}">
+                ${r.status === 'answered' ? 'Javob berilgan' : 'Kutilmoqda'}
               </span>
             </div>
-            <p style="margin-bottom:10px; color:#f1f5f9;">${r.message}</p>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <input type="text" id="reply-input-${r.id}" class="form-input" style="flex:1; min-width:220px; padding:9px 12px;" value="${(r.reply || '').replace(/"/g, '&quot;')}" placeholder="Ustoz javobini yozing..." />
-              <button class="btn btn-primary btn-sm" onclick="replyToRequest('${r.id}')">Javobni saqlash</button>
+            <p style="color:#e2e8f0; font-size:0.92rem; margin-bottom:6px;">${r.message}</p>
+            <p style="color:var(--text-muted); font-size:0.78rem; margin-bottom:10px;">${r.createdAt}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="teacher-reply-input-${r.id}" class="form-input" style="flex:1; min-width:220px; padding:9px 12px; font-size:0.88rem;" value="${(r.reply || '').replace(/"/g, '&quot;')}" placeholder="O‘quvchiga tushuntirish yoki javob yozing..." />
+              <button class="btn btn-primary btn-sm" onclick="sendTeacherReply('${r.id}')">Javobni yuborish</button>
             </div>
           </div>
         `).join('');
       }
-      refreshProgressUI();
+
+      const creatorBox = document.getElementById('teacher-problem-creator-box');
+      if (creatorBox) {
+        creatorBox.innerHTML = renderProblemFormHtml('math', '', 'teacher_panel');
+      }
     }
 
-    function deleteUserByAdmin(userId) {
+    function sendTeacherReply(reqId) {
+      const input = document.getElementById(`teacher-reply-input-${reqId}`);
+      const replyText = (input?.value || '').trim();
+      const reqs = getRequests();
+      const idx = reqs.findIndex(r => r.id === reqId);
+      if (idx === -1) return;
+
+      reqs[idx].reply = replyText;
+      reqs[idx].status = replyText ? 'answered' : 'pending';
+      saveRequests(reqs);
+
+      renderTeacherView();
+      refreshStatsAndBadges();
+    }
+
+    function renderAdminView() {
+      const currentUser = getCurrentUser();
+      if (!currentUser || currentUser.role !== 'admin') return;
+
+      const users = getUsers();
+      document.getElementById('admin-total-users').textContent = users.length;
+      const tbody = document.getElementById('admin-users-tbody');
+
+      tbody.innerHTML = users.map((u, idx) => {
+        const doneCount = Array.isArray(u.completed) ? u.completed.length : 0;
+        const isSelf = u.id === currentUser.id;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${u.firstName} ${u.lastName}</strong></td>
+            <td><span class="pass-badge">${u.password}</span></td>
+            <td><span class="role-tag">${getRoleLabel(u.role)}</span></td>
+            <td>${doneCount} ta</td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${!isSelf && u.role === 'student'
+                ? `<button class="btn btn-primary btn-sm" onclick="approveTeacherRole('${u.id}')">🎓 Ustoz qilish</button>`
+                : ''
+              }
+              ${!isSelf && u.role === 'teacher'
+                ? `<button class="btn btn-ghost btn-sm" onclick="demoteToStudent('${u.id}')">O‘quvchi qilish</button>`
+                : ''
+              }
+              ${!isSelf
+                ? `<button class="btn btn-danger btn-sm" onclick="deleteUserAccount('${u.id}')">O‘chirish</button>`
+                : `<span style="color:var(--text-muted); font-size:0.8rem;">Joriy admin</span>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const reqContainer = document.getElementById('admin-requests-list');
+      const allReqs = getRequests();
+      if (allReqs.length === 0) {
+        reqContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Hozircha o‘quvchilardan so‘rovlar kelib tushmagan.</p>`;
+      } else {
+        reqContainer.innerHTML = allReqs.map(r => {
+          const isTeacherApp = r.type === 'Ustoz bo‘lish arizasi';
+          const applicant = users.find(u => u.id === r.userId);
+          const alreadyTeacher = applicant && applicant.role === 'teacher';
+
+          return `
+            <div class="task-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                <div>
+                  <strong style="color:#fff;">${r.studentName}</strong>
+                  <span class="meta-pill" style="margin-left:8px;">${r.type}</span>
+                  <span class="meta-pill" style="margin-left:4px;">${r.context}</span>
+                </div>
+                <span class="${r.status === 'answered' ? 'status-done' : 'status-pending'}">
+                  ${r.status === 'answered' ? 'Ko‘rib chiqildi' : 'Kutilmoqda'}
+                </span>
+              </div>
+              <p style="color:#e2e8f0; font-size:0.92rem; margin-bottom:6px;">${r.message}</p>
+              <p style="color:var(--text-muted); font-size:0.78rem; margin-bottom:10px;">${r.createdAt}</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="text" id="reply-input-${r.id}" class="form-input" style="flex:1; min-width:220px; padding:9px 12px; font-size:0.88rem;" value="${(r.reply || '').replace(/"/g, '&quot;')}" placeholder="Javob yoki izoh yozing..." />
+                ${isTeacherApp && applicant && !alreadyTeacher
+                  ? `<button class="btn btn-primary btn-sm" onclick="approveTeacherFromRequest('${r.id}', '${applicant.id}')">✓ Ustoz deb tasdiqlash</button>`
+                  : ''
+                }
+                <button class="btn btn-ghost btn-sm" onclick="sendAdminReply('${r.id}')">Javobni saqlash</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      let adminProbBox = document.getElementById('admin-problem-creator-box');
+      const adminSection = document.getElementById('view-admin');
+      if (adminSection) {
+        if (!adminProbBox) {
+          adminProbBox = document.createElement('div');
+          adminProbBox.id = 'admin-problem-creator-box';
+          adminProbBox.className = 'glass-box';
+          adminProbBox.style.marginTop = '24px';
+          adminSection.appendChild(adminProbBox);
+        }
+        adminProbBox.innerHTML = renderProblemFormHtml('math', '', 'admin_panel');
+      }
+    }
+
+    function approveTeacherRole(userId) {
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+      users[idx].role = 'teacher';
+      saveUsers(users);
+      renderAdminView();
+    }
+
+    function demoteToStudent(userId) {
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+      users[idx].role = 'student';
+      saveUsers(users);
+      renderAdminView();
+    }
+
+    function approveTeacherFromRequest(reqId, userId) {
+      approveTeacherRole(userId);
+      const input = document.getElementById(`reply-input-${reqId}`);
+      const customNote = (input?.value || '').trim();
+      const reqs = getRequests();
+      const idx = reqs.findIndex(r => r.id === reqId);
+      if (idx !== -1) {
+        reqs[idx].reply = customNote || 'Tabriklaymiz! Ustoz bo‘lish bo‘yicha arizangiz tasdiqlandi.';
+        reqs[idx].status = 'answered';
+        saveRequests(reqs);
+      }
+      renderAdminView();
+      refreshStatsAndBadges();
+    }
+
+    function sendAdminReply(reqId) {
+      const input = document.getElementById(`reply-input-${reqId}`);
+      const replyText = (input?.value || '').trim();
+      const reqs = getRequests();
+      const idx = reqs.findIndex(r => r.id === reqId);
+      if (idx === -1) return;
+
+      reqs[idx].reply = replyText;
+      reqs[idx].status = replyText ? 'answered' : 'pending';
+      saveRequests(reqs);
+
+      renderAdminView();
+      refreshStatsAndBadges();
+    }
+
+    function deleteUserAccount(userId) {
       const users = getUsers().filter(u => u.id !== userId);
       saveUsers(users);
-      renderAdminUI();
+      renderAdminView();
     }
 
+    /* =====================================================================
+       9. SAHIFA YUKLANGANDA ISHGA TUSHIRISH
+       ===================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       initStorage();
-      if (getCurrentUser()) {
+      ensureRequestTypeOptions();
+      const current = getCurrentUser();
+      if (current) {
         enterApp();
       }
+      initFirebaseSync();
     });
   </script>
 </body>
